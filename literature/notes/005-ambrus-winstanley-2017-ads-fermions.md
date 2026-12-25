@@ -17,7 +17,7 @@ summary: "Independent covariant bispinor-of-parallel-transport derivation of vac
 
 ## Methodological Contrast
 
-Whereas the Saharian–Bellucci–Kotanjyan lineage constructs vacuum expectation values via explicit mode sums and generalized Abel–Plana summation, Ambruș and Winstanley exploit maximal symmetry directly in position space:
+Complementing mode-sum and generalized Abel–Plana constructions, Ambruș and Winstanley exploit maximal symmetry directly in position space:
 
 1. Derive an analytic, closed-form expression for the **bispinor of parallel transport** $\Lambda(x, x')$ on AdS spacetime.
 2. Construct the covariant vacuum Feynman Green's function $S_F(x, x')$ for massive Dirac fermions without performing explicit mode summation.

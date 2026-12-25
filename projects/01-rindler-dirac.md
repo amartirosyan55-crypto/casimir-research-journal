@@ -36,7 +36,7 @@ comparing the **Fulling–Rindler vacuum** $|0_R\rangle$, **Minkowski vacuum** $
 
 ## Phase 1 Literature Baseline (Verified 2026-12-24)
 
-Our Day 01 survey triangulated four directly adjacent published papers that tightly bracket Project 01 and confirm its core gap is genuinely open:
+Our Day 01 survey synthesized seven published papers spanning mode-sum/Abel–Plana methods, covariant position-space Green functions, relativistic quantum statistical mechanics, and condensed-matter Dirac analogues to bracket Project 01 and confirm its core open gap:
 
 | Solved Adjacent Problem | Reference | Key Result | What Remains Open for Project 01 |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Our Day 01 survey triangulated four directly adjacent published papers that tigh
 
 ## Survey Checklist (Task Q-001)
 
-- [x] Identify existing papers by Saharian, Bellucci, Kotanjyan, Petrosyan, Setare, and collaborators on Rindler and AdS compactified fermionic/scalar vacua.
+- [x] Survey key papers across multiple research groups and formalisms (mode-sum/Abel–Plana, covariant Green functions, Zubarev density operator, and topological lattice fermions).
 - [x] Verify what is already solved vs. open for massive Dirac in compactified Rindler spacetime.
 - [x] Verify exact 4D Minkowski ($\lambda \to 0$) massive Dirac sign-reversal benchmark in Python (`code/01_flat_dirac_casimir_benchmark.py`).
 - [x] Refine Conjecture `C001` and log Conjecture `C002`.
