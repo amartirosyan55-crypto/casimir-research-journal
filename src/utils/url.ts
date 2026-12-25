@@ -18,7 +18,10 @@ export function statusLabel(status: string): string {
   const labels: Record<string, string> = {
     'survey-queued': 'Survey Queued',
     'surveying': 'Surveying',
-    'active': 'Active Deep Dive',
+    'active': 'Active',
+    'proposed': 'Proposed',
+    'completed': 'Completed',
+    'published': 'Published',
     'paused': 'Paused',
     'idea': 'Idea',
     'formulated': 'Formulated',

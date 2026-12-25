@@ -12,6 +12,18 @@ const journal = defineCollection({
   }),
 });
 
+const weekly = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './weekly' }),
+  schema: z.object({
+    title: z.string(),
+    week: z.string(),
+    type: z.enum(['plan', 'digest']),
+    status: z.enum(['proposed', 'active', 'completed', 'published']).default('active'),
+    date: z.coerce.date(),
+    summary: z.string(),
+  }),
+});
+
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './projects' }),
   schema: z.object({
@@ -89,6 +101,7 @@ const meta = defineCollection({
 
 export const collections = {
   journal,
+  weekly,
   projects,
   conjectures,
   literature,

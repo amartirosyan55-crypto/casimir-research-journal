@@ -1,0 +1,44 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Comments from '../../components/Comments.astro';
+import { withBase, formatDate, statusLabel } from '../../utils/url';
+
+export async function getStaticPaths() {
+  const items = await getCollection('weekly');
+  return items.map((item) => ({
+    params: { slug: item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item);
+---
+
+<Layout title={item.data.title} description={item.data.summary}>
+  <article>
+    <div class="page-header">
+      <div class="page-meta">
+        <a href={withBase('/weekly')}>← Weekly</a>
+        <span>·</span>
+        <span>{item.data.week}</span>
+        <span>·</span>
+        <span class={`status-${item.data.status}`}>
+          <span class="status-dot" aria-hidden="true"></span>
+          {statusLabel(item.data.status)}
+        </span>
+        <span>·</span>
+        <span>{formatDate(item.data.date)}</span>
+      </div>
+      <h1>{item.data.title}</h1>
+      <p class="page-summary">{item.data.summary}</p>
+    </div>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <Comments />
+  </article>
+</Layout>

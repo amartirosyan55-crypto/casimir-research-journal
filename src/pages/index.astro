@@ -6,6 +6,13 @@ import { withBase, formatDate, statusLabel } from '../utils/url';
 const journalEntries = (await getCollection('journal')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
+const weeklyItems = (await getCollection('weekly')).sort(
+  (a, b) => b.data.week.localeCompare(a.data.week) || b.data.date.getTime() - a.data.date.getTime()
+);
+const activePlan =
+  weeklyItems.find((w) => w.data.type === 'plan' && w.data.status === 'active') ??
+  weeklyItems.find((w) => w.data.type === 'plan');
+const recentDigests = weeklyItems.filter((w) => w.data.type === 'digest').slice(0, 3);
 const projects = (await getCollection('projects')).sort((a, b) =>
   a.id.localeCompare(b.id)
 );
@@ -20,15 +27,15 @@ const statusDoc = metaEntries.find((m) => m.id.toLowerCase() === 'status');
   <section class="intro">
     <h1>Casimir Effect in Curved Spacetimes &amp; Nontrivial Topology</h1>
     <p>
-      An open, daily-updated theoretical physics notebook investigating vacuum polarization,
+      An open theoretical physics notebook investigating vacuum polarization,
       topological Casimir energies, and testable conjectures across curved spacetimes,
       compact dimensions, and 2D Dirac analogues.
     </p>
     <p>
-      Each day an automated research session surveys primary arXiv literature, checks
-      analytical limits with Python, and publishes a new journal entry here. Colleagues and
-      readers can comment on any entry or track via GitHub Discussions—feedback posted on
-      the site is read before the next run to help steer the research.
+      Research runs on a weekly cycle: a weekly plan is proposed each Sunday for review via
+      GitHub Discussions, executed across daily updates (Mon–Sat), and synthesized into a
+      Sunday Weekly Digest. Comments on any post or discussion thread are reviewed automatically
+      to help steer ongoing work.
     </p>
     <div class="intro-meta">
       <span>{statusDoc?.data.phase ?? 'Phase 1 — Balanced Survey'}</span>
@@ -42,10 +49,31 @@ const statusDoc = metaEntries.find((m) => m.id.toLowerCase() === 'status');
         target="_blank"
         rel="noopener noreferrer"
       >
-        Community discussions
+        Discussions
       </a>
     </div>
   </section>
+
+  {activePlan && (
+    <section class="section-block">
+      <div class="section-header">
+        <h2>Current Week ({activePlan.data.week})</h2>
+        <a href={withBase('/weekly')}>Plans &amp; digests →</a>
+      </div>
+      <div class={`minimal-row status-${activePlan.data.status}`} style="border-bottom: none;">
+        <div class="row-top">
+          <a class="row-title" href={withBase(`/weekly/${activePlan.id}`)}>
+            {activePlan.data.title}
+          </a>
+          <span class="row-meta">
+            <span class="status-dot" aria-hidden="true"></span>
+            {statusLabel(activePlan.data.status)}
+          </span>
+        </div>
+        <p class="row-summary">{activePlan.data.summary}</p>
+      </div>
+    </section>
+  )}
 
   <section class="section-block">
     <div class="section-header">
@@ -66,6 +94,28 @@ const statusDoc = metaEntries.find((m) => m.id.toLowerCase() === 'status');
       ))}
     </ul>
   </section>
+
+  {recentDigests.length > 0 && (
+    <section class="section-block">
+      <div class="section-header">
+        <h2>Weekly Digests</h2>
+        <a href={withBase('/weekly')}>All digests →</a>
+      </div>
+      <ul class="minimal-list">
+        {recentDigests.map((digest) => (
+          <li class="minimal-row">
+            <div class="row-top">
+              <a class="row-title" href={withBase(`/weekly/${digest.id}`)}>
+                {digest.data.title}
+              </a>
+              <span class="row-date">{formatDate(digest.data.date)}</span>
+            </div>
+            <p class="row-summary">{digest.data.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   <section class="section-block">
     <div class="section-header">

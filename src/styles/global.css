@@ -256,6 +256,8 @@ a:hover {
 
 .status-surveying .status-dot,
 .status-active .status-dot,
+.status-published .status-dot,
+.status-completed .status-dot,
 .status-formulated .status-dot,
 .status-numerically-tested .status-dot,
 .status-analytically-derived .status-dot,
@@ -265,6 +267,7 @@ a:hover {
 }
 
 .status-survey-queued .status-dot,
+.status-proposed .status-dot,
 .status-idea .status-dot {
   background: var(--status-active);
 }

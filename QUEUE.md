@@ -5,7 +5,7 @@ updated: 2026-12-24
 
 # Prioritized Research Queue
 
-Each daily automated run at 6:00 PM PT targets ~1 hour of focused research work—prioritizing any new directive in `FEEDBACK.md` first, otherwise executing the top unchecked item(s) cleanly, verifying derivations in Python, logging to `journal/`, and pushing to GitHub so GitHub Pages updates automatically.
+Organized on a weekly cadence: **Sunday 7:00 AM PT** proposes next week's plan (with fallback), **Mon–Sat 6:00 PM PT** executes focused daily research updates (~1 hour equivalent), and **Sunday 6:00 PM PT** publishes the Weekly Digest and locks in the upcoming week's active plan. See `weekly/` for the active weekly schedule.
 
 ## Phase 1: Even Survey of All 5 Flagship Projects (+ Experimental Bridge)
 

@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { withBase, formatDate, statusLabel } from '../../utils/url';
+
+const items = (await getCollection('weekly')).sort(
+  (a, b) => b.data.week.localeCompare(a.data.week) || b.data.date.getTime() - a.data.date.getTime()
+);
+const plans = items.filter((i) => i.data.type === 'plan');
+const digests = items.filter((i) => i.data.type === 'digest');
+---
+
+<Layout title="Weekly Plans & Digests" description="Weekly research plans, fallback schedules, and Sunday synthesis digests.">
+  <div class="page-header">
+    <h1>Weekly Plans &amp; Digests</h1>
+    <p class="page-summary">
+      Each week follows a shared objective: proposed every Sunday for review via GitHub Discussions,
+      executed across six daily research updates (Mon–Sat), and summarized in a Sunday Weekly Digest.
+    </p>
+  </div>
+
+  <section class="section-block">
+    <div class="section-header">
+      <h2>Weekly Digests</h2>
+    </div>
+    {digests.length > 0 ? (
+      <ul class="minimal-list">
+        {digests.map((item) => (
+          <li class={`minimal-row status-${item.data.status}`}>
+            <div class="row-top">
+              <a class="row-title" href={withBase(`/weekly/${item.id}`)}>
+                {item.data.title}
+              </a>
+              <span class="row-date">{formatDate(item.data.date)}</span>
+            </div>
+            <p class="row-summary">{item.data.summary}</p>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="row-summary" style="padding: 1rem 0;">
+        The first Weekly Digest (Week 2026-W52) will be published this Sunday.
+      </p>
+    )}
+  </section>
+
+  <section class="section-block">
+    <div class="section-header">
+      <h2>Weekly Plans</h2>
+    </div>
+    <ul class="minimal-list">
+      {plans.map((item) => (
+        <li class={`minimal-row status-${item.data.status}`}>
+          <div class="row-top">
+            <a class="row-title" href={withBase(`/weekly/${item.id}`)}>
+              {item.data.title}
+            </a>
+            <span class="row-meta">
+              <span class="status-dot" aria-hidden="true"></span>
+              {statusLabel(item.data.status)}
+            </span>
+          </div>
+          <p class="row-summary">{item.data.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>
