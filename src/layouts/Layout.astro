@@ -1,6 +1,7 @@
 ---
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
+import WeeklySidebar from '../components/WeeklySidebar.astro';
 import { withBase } from '../utils/url';
 
 interface Props {
@@ -67,13 +68,16 @@ const navItems = [
       </div>
     </header>
 
-    <main class="site-main" data-pagefind-body>
-      <slot />
-    </main>
+    <div class="site-shell">
+      <WeeklySidebar currentPath={currentPath} />
+      <main class="site-main" data-pagefind-body>
+        <slot />
+      </main>
+    </div>
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <span>Open Theoretical Physics Notebook · Updated daily</span>
+        <span>Open Theoretical Physics Notebook · Weekly cycle</span>
         <div class="footer-links">
           <a href={withBase('/roadmap')}>Roadmap</a>
           <a href={withBase('/methods')}>Methods</a>

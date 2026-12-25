@@ -9,15 +9,12 @@ const journalEntries = (await getCollection('journal')).sort(
 const weeklyItems = (await getCollection('weekly')).sort(
   (a, b) => b.data.week.localeCompare(a.data.week) || b.data.date.getTime() - a.data.date.getTime()
 );
+const latestDigest = weeklyItems.find((w) => w.data.type === 'digest');
 const activePlan =
   weeklyItems.find((w) => w.data.type === 'plan' && w.data.status === 'active') ??
   weeklyItems.find((w) => w.data.type === 'plan');
-const recentDigests = weeklyItems.filter((w) => w.data.type === 'digest').slice(0, 3);
 const projects = (await getCollection('projects')).sort((a, b) =>
   a.id.localeCompare(b.id)
-);
-const conjectures = (await getCollection('conjectures')).sort((a, b) =>
-  a.data.id.localeCompare(b.data.id)
 );
 const metaEntries = await getCollection('meta');
 const statusDoc = metaEntries.find((m) => m.id.toLowerCase() === 'status');
@@ -27,22 +24,16 @@ const statusDoc = metaEntries.find((m) => m.id.toLowerCase() === 'status');
   <section class="intro">
     <h1>Casimir Effect in Curved Spacetimes &amp; Nontrivial Topology</h1>
     <p>
-      An open theoretical physics notebook investigating vacuum polarization,
-      topological Casimir energies, and testable conjectures across curved spacetimes,
-      compact dimensions, and 2D Dirac analogues.
-    </p>
-    <p>
-      Research runs on a weekly cycle: a weekly plan is proposed each Sunday for review via
-      GitHub Discussions, executed across daily updates (Mon–Sat), and synthesized into a
-      Sunday Weekly Digest. Comments on any post or discussion thread are reviewed automatically
-      to help steer ongoing work.
+      An open theoretical physics research notebook running on a weekly cycle: a weekly
+      plan proposed each Sunday via GitHub Discussions, daily progress updates Monday–Saturday,
+      and a Sunday Weekly Digest synthesizing verified results, literature, and open conjectures.
     </p>
     <div class="intro-meta">
       <span>{statusDoc?.data.phase ?? 'Phase 1 — Balanced Survey'}</span>
       <span>·</span>
-      <a href={withBase('/roadmap')}>Problem taxonomy</a>
+      <a href={withBase('/roadmap')}>Taxonomy</a>
       <span>·</span>
-      <a href={withBase('/status')}>Live queue</a>
+      <a href={withBase('/conjectures')}>Conjectures</a>
       <span>·</span>
       <a
         href="https://github.com/amartirosyan55-crypto/casimir-research-journal/discussions"
@@ -54,11 +45,36 @@ const statusDoc = metaEntries.find((m) => m.id.toLowerCase() === 'status');
     </div>
   </section>
 
+  <section class="section-block">
+    <div class="section-header">
+      <h2>Previous Week&rsquo;s Digest</h2>
+      <a href={withBase('/weekly')}>All digests →</a>
+    </div>
+    {latestDigest ? (
+      <div class="minimal-row" style="border-bottom: none;">
+        <div class="row-top">
+          <a class="row-title" href={withBase(`/weekly/${latestDigest.id}`)}>
+            {latestDigest.data.title}
+          </a>
+          <span class="row-date">{formatDate(latestDigest.data.date)}</span>
+        </div>
+        <p class="row-summary">{latestDigest.data.summary}</p>
+        <p class="row-action">
+          <a href={withBase(`/weekly/${latestDigest.id}`)}>Read full digest →</a>
+        </p>
+      </div>
+    ) : (
+      <p class="row-summary" style="padding: 0.9rem 0;">
+        No completed week yet — the first Weekly Digest (<strong>2026-W52</strong>) publishes Sunday, Dec 27.
+      </p>
+    )}
+  </section>
+
   {activePlan && (
     <section class="section-block">
       <div class="section-header">
-        <h2>Current Week ({activePlan.data.week})</h2>
-        <a href={withBase('/weekly')}>Plans &amp; digests →</a>
+        <h2>Ongoing Weekly Plan ({activePlan.data.week})</h2>
+        <a href={withBase(`/weekly/${activePlan.id}`)}>Full plan →</a>
       </div>
       <div class={`minimal-row status-${activePlan.data.status}`} style="border-bottom: none;">
         <div class="row-top">
@@ -81,7 +97,7 @@ const statusDoc = metaEntries.find((m) => m.id.toLowerCase() === 'status');
       <a href={withBase('/journal')}>All entries →</a>
     </div>
     <ul class="minimal-list">
-      {journalEntries.slice(0, 6).map((entry) => (
+      {journalEntries.slice(0, 8).map((entry) => (
         <li class="minimal-row">
           <div class="row-top">
             <a class="row-title" href={withBase(`/journal/${entry.id}`)}>
@@ -95,69 +111,19 @@ const statusDoc = metaEntries.find((m) => m.id.toLowerCase() === 'status');
     </ul>
   </section>
 
-  {recentDigests.length > 0 && (
-    <section class="section-block">
-      <div class="section-header">
-        <h2>Weekly Digests</h2>
-        <a href={withBase('/weekly')}>All digests →</a>
-      </div>
-      <ul class="minimal-list">
-        {recentDigests.map((digest) => (
-          <li class="minimal-row">
-            <div class="row-top">
-              <a class="row-title" href={withBase(`/weekly/${digest.id}`)}>
-                {digest.data.title}
-              </a>
-              <span class="row-date">{formatDate(digest.data.date)}</span>
-            </div>
-            <p class="row-summary">{digest.data.summary}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
-
   <section class="section-block">
     <div class="section-header">
       <h2>Progress by Track</h2>
       <a href={withBase('/projects')}>All tracks →</a>
     </div>
-    <ul class="minimal-list">
+    <ul class="compact-track-list">
       {projects.map((project) => (
-        <li class={`minimal-row status-${project.data.status}`}>
-          <div class="row-top">
-            <a class="row-title" href={withBase(`/projects/${project.id}`)}>
-              {project.data.title}
-            </a>
-            <span class="row-meta">
-              <span class="status-dot" aria-hidden="true"></span>
-              {statusLabel(project.data.status)}
-            </span>
-          </div>
-          <p class="row-summary">{project.data.summary}</p>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="section-block">
-    <div class="section-header">
-      <h2>Active Conjectures</h2>
-      <a href={withBase('/conjectures')}>All conjectures →</a>
-    </div>
-    <ul class="minimal-list">
-      {conjectures.map((conj) => (
-        <li class={`minimal-row status-${conj.data.status}`}>
-          <div class="row-top">
-            <a class="row-title" href={withBase(`/conjectures/${conj.id}`)}>
-              {conj.data.id}: {conj.data.title}
-            </a>
-            <span class="row-meta">
-              <span class="status-dot" aria-hidden="true"></span>
-              {statusLabel(conj.data.status)}
-            </span>
-          </div>
-          <p class="row-summary">{conj.data.summary}</p>
+        <li class={`compact-track-row status-${project.data.status}`}>
+          <a href={withBase(`/projects/${project.id}`)}>{project.data.title}</a>
+          <span class="row-meta">
+            <span class="status-dot" aria-hidden="true"></span>
+            {statusLabel(project.data.status)}
+          </span>
         </li>
       ))}
     </ul>

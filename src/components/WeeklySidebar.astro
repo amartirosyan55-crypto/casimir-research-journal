@@ -1,0 +1,127 @@
+---
+import { getCollection } from 'astro:content';
+import { withBase, formatShortDate, getIsoWeek } from '../utils/url';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const journalEntries = await getCollection('journal');
+const weeklyEntries = await getCollection('weekly');
+
+type WeekGroup = {
+  week: string;
+  plan?: (typeof weeklyEntries)[number];
+  digest?: (typeof weeklyEntries)[number];
+  dailies: (typeof journalEntries)[number][];
+};
+
+const groupMap = new Map<string, WeekGroup>();
+const getGroup = (week: string): WeekGroup => {
+  let g = groupMap.get(week);
+  if (!g) {
+    g = { week, dailies: [] };
+    groupMap.set(week, g);
+  }
+  return g;
+};
+
+for (const w of weeklyEntries) {
+  const g = getGroup(w.data.week);
+  if (w.data.type === 'plan') g.plan = w;
+  if (w.data.type === 'digest') g.digest = w;
+}
+
+for (const j of journalEntries) {
+  const week = getIsoWeek(j.data.date);
+  getGroup(week).dailies.push(j);
+}
+
+const weeks = Array.from(groupMap.values())
+  .sort((a, b) => b.week.localeCompare(a.week))
+  .map((g) => ({
+    ...g,
+    dailies: g.dailies.sort((a, b) => b.data.date.getTime() - a.data.date.getTime()),
+  }));
+
+const normalize = (p: string) => p.replace(/\/+$/, '');
+const normCurrent = normalize(currentPath);
+
+const isActiveHref = (href: string) => normalize(href) === normCurrent;
+
+const weekContainsCurrent = (g: WeekGroup) => {
+  if (g.plan && isActiveHref(withBase(`/weekly/${g.plan.id}`))) return true;
+  if (g.digest && isActiveHref(withBase(`/weekly/${g.digest.id}`))) return true;
+  return g.dailies.some((d) => isActiveHref(withBase(`/journal/${d.id}`)));
+};
+
+const shortDailyLabel = (title: string) => {
+  const cleaned = title.replace(/^Day\s+\d+:\s*/i, '');
+  return cleaned.length > 34 ? `${cleaned.slice(0, 33)}…` : cleaned;
+};
+---
+
+<aside class="weekly-sidebar" aria-label="Weekly research archive" data-pagefind-ignore>
+  <div class="sidebar-heading">Weeks</div>
+
+  <div class="week-accordions">
+    {weeks.map((g, idx) => {
+      const open = idx === 0 || weekContainsCurrent(g);
+      return (
+        <details class="week-group" open={open}>
+          <summary class="week-summary">
+            <span class="week-label">{g.week}</span>
+            <span class="week-count">
+              {g.dailies.length}d{g.digest ? ' · digest' : ''}
+            </span>
+          </summary>
+
+          <ul class="week-items">
+            {g.digest && (
+              <li>
+                <a
+                  class="week-link week-link-special"
+                  href={withBase(`/weekly/${g.digest.id}`)}
+                  aria-current={isActiveHref(withBase(`/weekly/${g.digest.id}`)) ? 'page' : undefined}
+                >
+                  Weekly Digest
+                </a>
+              </li>
+            )}
+
+            {g.plan && (
+              <li>
+                <a
+                  class="week-link week-link-special"
+                  href={withBase(`/weekly/${g.plan.id}`)}
+                  aria-current={isActiveHref(withBase(`/weekly/${g.plan.id}`)) ? 'page' : undefined}
+                >
+                  Weekly Plan{g.plan.data.status === 'proposed' ? ' (Proposed)' : ''}
+                </a>
+              </li>
+            )}
+
+            {g.dailies.map((entry) => {
+              const href = withBase(`/journal/${entry.id}`);
+              return (
+                <li>
+                  <a
+                    class="week-link"
+                    href={href}
+                    aria-current={isActiveHref(href) ? 'page' : undefined}
+                    title={entry.data.title}
+                  >
+                    <span class="week-link-date">{formatShortDate(entry.data.date)}</span>
+                    <span class="week-link-text">{shortDailyLabel(entry.data.title)}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      );
+    })}
+  </div>
+</aside>
