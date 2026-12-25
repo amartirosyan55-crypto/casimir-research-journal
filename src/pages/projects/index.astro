@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { withBase, statusLabel } from '../../utils/url';
+
+const projects = (await getCollection('projects')).sort((a, b) =>
+  a.id.localeCompare(b.id)
+);
+---
+
+<Layout title="Research Tracks" description="Active theoretical and analogue research tracks seeded from ProblemsActual2.pdf.">
+  <div class="article-header">
+    <div class="hero-kicker">Active Tracks</div>
+    <h1>Flagship Projects &amp; Experimental Bridge</h1>
+    <p class="card-summary">
+      Phase 1 surveys all five flagship projects evenly alongside condensed-matter
+      experimental analogues before selecting primary Phase 2 deep-dive targets.
+    </p>
+  </div>
+
+  <div class="card-grid">
+    {projects.map((project) => (
+      <article class="card">
+        <div class="meta-row">
+          <span class={`badge badge-${project.data.status}`}>
+            {statusLabel(project.data.status)}
+          </span>
+          <span class="badge">Feasibility: {project.data.feasibility}</span>
+          <span class="badge">Potential: {project.data.potential}</span>
+        </div>
+        <a class="card-title" href={withBase(`/projects/${project.id}`)}>
+          {project.data.title}
+        </a>
+        <p class="card-summary">{project.data.summary}</p>
+      </article>
+    ))}
+  </div>
+</Layout>

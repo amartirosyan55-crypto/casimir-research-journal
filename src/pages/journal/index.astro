@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { withBase, formatDate } from '../../utils/url';
+
+const entries = (await getCollection('journal')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+---
+
+<Layout title="Daily Journal" description="Dated daily research updates, literature reviews, derivations, and numerical checks.">
+  <div class="article-header">
+    <div class="hero-kicker">Daily Progress Log</div>
+    <h1>Research Journal</h1>
+    <p class="card-summary">
+      Reverse-chronological record of every daily research run. Subscribe via{' '}
+      <a href={withBase('/rss.xml')}>RSS</a>.
+    </p>
+  </div>
+
+  <div class="entry-list">
+    {entries.map((entry) => (
+      <article class="entry-item">
+        <div class="meta-row">
+          <span>{formatDate(entry.data.date)}</span>
+          <span class="badge badge-accent">{entry.data.track}</span>
+          {entry.data.tags.map((tag) => (
+            <span class="badge">#{tag}</span>
+          ))}
+        </div>
+        <h3>
+          <a href={withBase(`/journal/${entry.id}`)}>{entry.data.title}</a>
+        </h3>
+        <p>{entry.data.summary}</p>
+      </article>
+    ))}
+  </div>
+</Layout>

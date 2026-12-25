@@ -1,0 +1,105 @@
+---
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import { withBase } from '../utils/url';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Open daily theoretical physics research notebook on the Casimir effect in curved spacetimes and nontrivial topology.',
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const navItems = [
+  { label: 'Journal', href: withBase('/journal') },
+  { label: 'Projects', href: withBase('/projects') },
+  { label: 'Conjectures', href: withBase('/conjectures') },
+  { label: 'Literature', href: withBase('/literature') },
+  { label: 'Roadmap', href: withBase('/roadmap') },
+  { label: 'Methods', href: withBase('/methods') },
+  { label: 'Status', href: withBase('/status') },
+  { label: 'Search', href: withBase('/search') },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} · Casimir Research Notebook</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title="Casimir Research Journal RSS" href={withBase('/rss.xml')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href={withBase('/')}>
+          <img src={withBase('/favicon.svg')} alt="" width="24" height="24" />
+          <span>Casimir Research Notebook</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              aria-current={currentPath.startsWith(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+          <a href={withBase('/rss.xml')} title="RSS Feed">RSS</a>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
+            Theme
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="site-main" data-pagefind-body>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Open Daily Physics Research Notebook · Curved Spacetime &amp; Topological Casimir Effect</span>
+        <span>
+          <a href={withBase('/status')}>Live Queue &amp; Status</a> ·
+          <a href={withBase('/rss.xml')}>RSS Feed</a>
+        </span>
+      </div>
+    </footer>
+
+    <script is:inline>
+      const btn = document.getElementById('theme-toggle');
+      const syncLabel = () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        if (btn) btn.textContent = current === 'dark' ? 'Light' : 'Dark';
+      };
+      syncLabel();
+      btn?.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        syncLabel();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { withBase } from '../utils/url';
+
+const pagefindCss = withBase('/pagefind/pagefind-ui.css');
+const pagefindJs = withBase('/pagefind/pagefind-ui.js');
+const bundlePath = withBase('/pagefind/');
+---
+
+<Layout title="Search" description="Full-text search across daily journal entries, conjectures, literature notes, methods, and projects.">
+  <div class="article-header">
+    <div class="hero-kicker">Full-Text Index</div>
+    <h1>Search the Knowledge Base</h1>
+    <p class="card-summary">
+      Powered by Pagefind — static client-side search rebuilt automatically on every commit.
+    </p>
+  </div>
+
+  <link rel="stylesheet" href={pagefindCss} />
+  <div id="search" data-pagefind-ignore></div>
+  <p id="search-fallback" class="card-summary" style="display:none; margin-top:1rem;">
+    Search index is generated on production builds (<code>npm run build</code>).
+  </p>
+
+  <script is:inline define:vars={{ pagefindJs, bundlePath }}>
+    const script = document.createElement('script');
+    script.src = pagefindJs;
+    script.onload = () => {
+      if (window.PagefindUI) {
+        new window.PagefindUI({
+          element: '#search',
+          bundlePath,
+          showSubResults: true,
+        });
+      }
+    };
+    script.onerror = () => {
+      const fb = document.getElementById('search-fallback');
+      if (fb) fb.style.display = 'block';
+    };
+    document.head.appendChild(script);
+  </script>
+</Layout>

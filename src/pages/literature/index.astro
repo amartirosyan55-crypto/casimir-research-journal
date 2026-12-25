@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { withBase, statusLabel } from '../../utils/url';
+
+const papers = (await getCollection('literature')).sort(
+  (a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title)
+);
+---
+
+<Layout title="Literature Notes" description="Structured reading notes on arXiv preprints and papers across curved-spacetime Casimir physics.">
+  <div class="article-header">
+    <div class="hero-kicker">Bibliography &amp; Reading Notes</div>
+    <h1>Literature Notes</h1>
+    <p class="card-summary">
+      Original Markdown syntheses of primary papers with verified arXiv/DOI links.
+      Downloaded PDFs are kept locally in <code>literature/papers/</code> (gitignored).
+    </p>
+  </div>
+
+  <div class="entry-list">
+    {papers.map((paper) => (
+      <article class="entry-item">
+        <div class="meta-row">
+          <span>{paper.data.year}</span>
+          <span>·</span>
+          <span>{paper.data.authors}</span>
+          {paper.data.arxiv && <span class="badge badge-accent">{paper.data.arxiv}</span>}
+          <span class={`badge badge-${paper.data.status}`}>{statusLabel(paper.data.status)}</span>
+        </div>
+        <h3>
+          <a href={withBase(`/literature/${paper.id}`)}>{paper.data.title}</a>
+        </h3>
+        <p>{paper.data.summary}</p>
+      </article>
+    ))}
+  </div>
+</Layout>

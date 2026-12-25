@@ -1,0 +1,41 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+
+const metaDocs = await getCollection('meta');
+const statusDoc = metaDocs.find((d) => d.id.toLowerCase() === 'status');
+const queueDoc = metaDocs.find((d) => d.id.toLowerCase() === 'queue');
+const feedbackDoc = metaDocs.find((d) => d.id.toLowerCase() === 'feedback');
+
+const StatusContent = statusDoc ? (await render(statusDoc)).Content : null;
+const QueueContent = queueDoc ? (await render(queueDoc)).Content : null;
+const FeedbackContent = feedbackDoc ? (await render(feedbackDoc)).Content : null;
+---
+
+<Layout title="Live Status & Queue" description="Live research status, prioritized daily task queue, and collaborator feedback log.">
+  <div class="article-header">
+    <div class="hero-kicker">Operations</div>
+    <h1>Live Status, Queue &amp; Feedback</h1>
+    <p class="card-summary">
+      Rendered directly from <code>STATUS.md</code>, <code>QUEUE.md</code>, and <code>FEEDBACK.md</code> in the repository root.
+    </p>
+  </div>
+
+  {StatusContent && (
+    <section class="section-block prose">
+      <StatusContent />
+    </section>
+  )}
+
+  {QueueContent && (
+    <section class="section-block prose">
+      <QueueContent />
+    </section>
+  )}
+
+  {FeedbackContent && (
+    <section class="section-block prose">
+      <FeedbackContent />
+    </section>
+  )}
+</Layout>

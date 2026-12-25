@@ -1,0 +1,34 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { withBase, formatDate } from '../../utils/url';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('methods');
+  return docs.map((doc) => ({
+    params: { slug: doc.id },
+    props: { doc },
+  }));
+}
+
+const { doc } = Astro.props;
+const { Content } = await render(doc);
+---
+
+<Layout title={doc.data.title} description={doc.data.summary}>
+  <article>
+    <div class="article-header">
+      <div class="meta-row">
+        <a href={withBase('/methods')}>← Methods</a>
+        <span>·</span>
+        <span>Updated {formatDate(doc.data.updated)}</span>
+      </div>
+      <h1>{doc.data.title}</h1>
+      <p class="card-summary">{doc.data.summary}</p>
+    </div>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Layout>

@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+
+# Local downloaded paper PDFs (copyright-safe & lightweight Git repo)
+literature/papers/*.pdf
+literature/papers/*.PDF
+
+# Python cache & virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/

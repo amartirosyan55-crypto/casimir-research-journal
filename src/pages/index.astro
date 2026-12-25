@@ -1,0 +1,125 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { withBase, formatDate, statusLabel } from '../utils/url';
+
+const journalEntries = (await getCollection('journal')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+const projects = (await getCollection('projects')).sort((a, b) =>
+  a.id.localeCompare(b.id)
+);
+const conjectures = (await getCollection('conjectures')).sort((a, b) =>
+  a.data.id.localeCompare(b.data.id)
+);
+const literature = (await getCollection('literature')).sort(
+  (a, b) => b.data.year - a.data.year
+);
+const metaEntries = await getCollection('meta');
+const statusDoc = metaEntries.find((m) => m.id.toLowerCase() === 'status');
+---
+
+<Layout title="Open Lab Notebook">
+  <section class="hero">
+    <div class="hero-kicker">
+      {statusDoc?.data.phase ?? 'Open Theoretical Physics Research Journal'}
+    </div>
+    <h1>Casimir Effect in Curved Spacetimes &amp; Nontrivial Topology</h1>
+    <p>
+      A live-updating public research notebook tracking daily literature syntheses,
+      analytical derivations, numerical checks, and falsifiable conjectures across
+      quantum field theory in curved spacetime, topological vacuum polarization, and
+      analogue 2D Dirac systems.
+    </p>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-value">{journalEntries.length}</div>
+        <div class="stat-label">Daily Journal Entries</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{projects.length}</div>
+        <div class="stat-label">Active Research Tracks</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{conjectures.length}</div>
+        <div class="stat-label">Tracked Conjectures</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{literature.length}</div>
+        <div class="stat-label">Literature Notes</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-header">
+      <h2>Latest Daily Journal</h2>
+      <a href={withBase('/journal')}>All entries →</a>
+    </div>
+    <div class="entry-list">
+      {journalEntries.slice(0, 5).map((entry) => (
+        <article class="entry-item">
+          <div class="meta-row">
+            <span>{formatDate(entry.data.date)}</span>
+            <span class="badge badge-accent">{entry.data.track}</span>
+            {entry.data.tags.slice(0, 3).map((tag) => (
+              <span class="badge">#{tag}</span>
+            ))}
+          </div>
+          <h3>
+            <a href={withBase(`/journal/${entry.id}`)}>{entry.data.title}</a>
+          </h3>
+          <p>{entry.data.summary}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-header">
+      <h2>Flagship Research Tracks</h2>
+      <a href={withBase('/roadmap')}>Full taxonomy &amp; roadmap →</a>
+    </div>
+    <div class="card-grid">
+      {projects.map((project) => (
+        <article class="card">
+          <div class="meta-row">
+            <span class={`badge badge-${project.data.status}`}>
+              {statusLabel(project.data.status)}
+            </span>
+            <span class="badge">Feasibility: {project.data.feasibility}</span>
+          </div>
+          <a class="card-title" href={withBase(`/projects/${project.id}`)}>
+            {project.data.title}
+          </a>
+          <p class="card-summary">{project.data.summary}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-header">
+      <h2>Conjecture &amp; Hypothesis Tracker</h2>
+      <a href={withBase('/conjectures')}>All conjectures →</a>
+    </div>
+    <div class="entry-list">
+      {conjectures.map((conj) => (
+        <article class="entry-item">
+          <div class="meta-row">
+            <span class="badge badge-accent">{conj.data.id}</span>
+            <span class={`badge badge-${conj.data.status}`}>
+              {statusLabel(conj.data.status)}
+            </span>
+            <span>{conj.data.track}</span>
+          </div>
+          <h3>
+            <a href={withBase(`/conjectures/${conj.id}`)}>{conj.data.title}</a>
+          </h3>
+          <p>{conj.data.summary}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Layout>

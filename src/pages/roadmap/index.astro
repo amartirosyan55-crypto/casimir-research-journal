@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { withBase, formatDate } from '../../utils/url';
+
+const docs = (await getCollection('roadmap')).sort((a, b) =>
+  a.id.localeCompare(b.id)
+);
+---
+
+<Layout title="Roadmap & Taxonomy" description="Complete problem taxonomy and project prioritization plan from ProblemsActual2.pdf.">
+  <div class="article-header">
+    <div class="hero-kicker">Research Map</div>
+    <h1>Roadmap &amp; Problem Taxonomy</h1>
+    <p class="card-summary">
+      Structured synthesis of Sections 1.1–1.17 from <code>ProblemsActual2.pdf</code>.
+    </p>
+  </div>
+
+  <div class="entry-list">
+    {docs.map((doc) => (
+      <article class="entry-item">
+        <div class="meta-row">
+          <span>Updated {formatDate(doc.data.updated)}</span>
+        </div>
+        <h3>
+          <a href={withBase(`/roadmap/${doc.id}`)}>{doc.data.title}</a>
+        </h3>
+        <p>{doc.data.summary}</p>
+      </article>
+    ))}
+  </div>
+</Layout>

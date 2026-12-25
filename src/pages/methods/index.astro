@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { withBase, formatDate } from '../../utils/url';
+
+const docs = (await getCollection('methods')).sort((a, b) =>
+  a.id.localeCompare(b.id)
+);
+---
+
+<Layout title="Analytical & Numerical Methods" description="Reference sheets for the 8 core analytical tools and Python numerical verification methods.">
+  <div class="article-header">
+    <div class="hero-kicker">Toolkit</div>
+    <h1>Analytical &amp; Computational Methods</h1>
+    <p class="card-summary">
+      Reference notes for Abel–Plana summation, zeta regularization, heat-kernel expansions,
+      point-splitting, Wightman functions, uniform asymptotics, and Python verification scripts.
+    </p>
+  </div>
+
+  <div class="entry-list">
+    {docs.map((doc) => (
+      <article class="entry-item">
+        <div class="meta-row">
+          <span>Updated {formatDate(doc.data.updated)}</span>
+        </div>
+        <h3>
+          <a href={withBase(`/methods/${doc.id}`)}>{doc.data.title}</a>
+        </h3>
+        <p>{doc.data.summary}</p>
+      </article>
+    ))}
+  </div>
+</Layout>

@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { withBase, formatDate, statusLabel } from '../../utils/url';
+
+const conjectures = (await getCollection('conjectures')).sort((a, b) =>
+  a.data.id.localeCompare(b.data.id)
+);
+---
+
+<Layout title="Conjectures" description="Living registry of working hypotheses, analytical derivations, and falsification tests.">
+  <div class="article-header">
+    <div class="hero-kicker">Hypotheses &amp; Open Conjectures</div>
+    <h1>Conjecture Registry</h1>
+    <p class="card-summary">
+      Lifecycle: <code>idea</code> → <code>formulated</code> → <code>numerically-tested</code> → <code>analytically-derived</code> → <code>literature-checked</code> (or <code>refuted</code>).
+    </p>
+  </div>
+
+  <div class="entry-list">
+    {conjectures.map((conj) => (
+      <article class="entry-item">
+        <div class="meta-row">
+          <span class="badge badge-accent">{conj.data.id}</span>
+          <span class={`badge badge-${conj.data.status}`}>{statusLabel(conj.data.status)}</span>
+          <span>{conj.data.track}</span>
+          <span>Updated {formatDate(conj.data.updated)}</span>
+        </div>
+        <h3>
+          <a href={withBase(`/conjectures/${conj.id}`)}>{conj.data.title}</a>
+        </h3>
+        <p>{conj.data.summary}</p>
+      </article>
+    ))}
+  </div>
+</Layout>

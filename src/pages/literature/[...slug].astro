@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { withBase, statusLabel } from '../../utils/url';
+
+export async function getStaticPaths() {
+  const papers = await getCollection('literature');
+  return papers.map((paper) => ({
+    params: { slug: paper.id },
+    props: { paper },
+  }));
+}
+
+const { paper } = Astro.props;
+const { Content } = await render(paper);
+---
+
+<Layout title={paper.data.title} description={paper.data.summary}>
+  <article>
+    <div class="article-header">
+      <div class="meta-row">
+        <a href={withBase('/literature')}>← Literature</a>
+        <span>·</span>
+        <span>{paper.data.year}</span>
+        <span>·</span>
+        <span>{paper.data.authors}</span>
+        <span class={`badge badge-${paper.data.status}`}>{statusLabel(paper.data.status)}</span>
+        {paper.data.url && (
+          <a href={paper.data.url} target="_blank" rel="noopener noreferrer">
+            Source ({paper.data.arxiv || 'Link'}) ↗
+          </a>
+        )}
+      </div>
+      <h1>{paper.data.title}</h1>
+      <p class="card-summary">{paper.data.summary}</p>
+    </div>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Layout>
