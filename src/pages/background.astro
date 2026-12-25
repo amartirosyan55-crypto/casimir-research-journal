@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Comments from '../components/Comments.astro';
+import { formatDate } from '../utils/url';
+
+const docs = await getCollection('background');
+const primer = docs.find((d) => d.id.toLowerCase() === 'primer') ?? docs[0];
+const { Content } = await render(primer);
+---
+
+<Layout title="Background" description={primer.data.summary}>
+  <article>
+    <div class="page-header">
+      <div class="page-meta">
+        <span>Primer &amp; Conventions</span>
+        <span>·</span>
+        <span>Updated {formatDate(primer.data.updated)}</span>
+      </div>
+      <h1>{primer.data.title}</h1>
+      <p class="page-summary">{primer.data.summary}</p>
+    </div>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <Comments />
+  </article>
+</Layout>

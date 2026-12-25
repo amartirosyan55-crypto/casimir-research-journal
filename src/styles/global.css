@@ -166,6 +166,15 @@ a:hover {
   margin-bottom: 0.75rem;
 }
 
+.sidebar-heading-link {
+  color: var(--text-faint);
+}
+
+.sidebar-heading-link:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
 .week-group {
   border-bottom: 1px solid var(--border);
   padding: 0.45rem 0;

@@ -64,7 +64,9 @@ const shortDailyLabel = (title: string) => {
 ---
 
 <aside class="weekly-sidebar" aria-label="Weekly research archive" data-pagefind-ignore>
-  <div class="sidebar-heading">Weeks</div>
+  <div class="sidebar-heading">
+    <a class="sidebar-heading-link" href={withBase('/weekly')}>Weeks →</a>
+  </div>
 
   <div class="week-accordions">
     {weeks.map((g, idx) => {

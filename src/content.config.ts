@@ -99,6 +99,15 @@ const meta = defineCollection({
   }),
 });
 
+const background = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './background' }),
+  schema: z.object({
+    title: z.string(),
+    updated: z.coerce.date(),
+    summary: z.string(),
+  }),
+});
+
 export const collections = {
   journal,
   weekly,
@@ -108,4 +117,5 @@ export const collections = {
   methods,
   roadmap,
   meta,
+  background,
 };
