@@ -5,7 +5,7 @@ updated: 2026-12-24
 
 # Prioritized Research Queue
 
-Each daily automated run at 6:00 AM PT targets ~1 hour of focused research work—prioritizing any new directive in `FEEDBACK.md` first, otherwise executing the top unchecked item(s) cleanly, verifying derivations in Python, logging to `journal/`, and pushing to GitHub so GitHub Pages updates automatically.
+Each daily automated run at 6:00 PM PT targets ~1 hour of focused research work—prioritizing any new directive in `FEEDBACK.md` first, otherwise executing the top unchecked item(s) cleanly, verifying derivations in Python, logging to `journal/`, and pushing to GitHub so GitHub Pages updates automatically.
 
 ## Phase 1: Even Survey of All 5 Flagship Projects (+ Experimental Bridge)
 

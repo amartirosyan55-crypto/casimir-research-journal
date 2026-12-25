@@ -4,7 +4,7 @@ This playbook governs every automated daily run so progress is **consistent, mat
 
 ## 1. Per-Run Scope Budget (Target: ~1 Focused Research Session / Day)
 
-Each 6:00 AM PT scheduled run is designed for **substantial, deeply verified daily progress** (~1 focused session, roughly 1 hour of deep work equivalent, monitored for quota):
+Each 6:00 PM PT scheduled run is designed for **substantial, deeply verified daily progress** (~1 focused session, roughly 1 hour of deep work equivalent, monitored for quota):
 - Either **1 thorough literature-survey + benchmark task** (search + read + write 3–4 structured reading notes + update 1 project doc + write/run 1 Python verification benchmark + formulate/refine 1–2 conjectures),
 - Or **1 analytical derivation + computational verification task** (derive equations carefully + write and run a Python `SymPy`/`mpmath` verification script + generate clean SVG/PNG figures in `public/figures/`),
 - Or **1 synthesis/review task** (address collaborator notes in `FEEDBACK.md` + cross-check conjectures + update roadmap).
