@@ -22,6 +22,7 @@ Keep changes clean, verified, and self-contained, and always commit and push to 
    - Distinguish clearly between **established results from cited papers**, **new derivations performed here**, and **unproven conjectures**.
    - Always record **metric signature** (default: $(+, -, -, \dots, -)$ matching `ProblemsActual2.pdf`), **units** ($\hbar = c = 1$ unless explicitly restored), **spinor/periodicity conventions**, and **renormalization scheme**.
    - Never fabricate citations, arXiv IDs, DOIs, or equation numbers. Only cite papers actually retrieved and verified in the current or earlier runs.
+   - **Citation diversity requirement:** Deliberately survey and cross-check **multiple independent research groups and formalisms** on every track (never rely solely on a single author lineage—e.g., pair mode-sum/Abel–Plana papers with covariant Green-function, quantum-statistical, lattice, or condensed-matter groups).
    - If downloading PDFs locally for deep reading, save them in `literature/papers/` (which is `.gitignore`d) and write original, self-contained Markdown notes in `literature/notes/`.
    - When writing equations in Markdown, use standard LaTeX delimiters (`$...$` inline, `$$...$$` display on its own lines) compatible with KaTeX.
 4. **Update the knowledge base:**

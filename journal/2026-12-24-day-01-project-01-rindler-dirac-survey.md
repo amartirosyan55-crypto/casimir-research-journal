@@ -19,6 +19,14 @@ Searching arXiv identified the exact 2025 benchmark mentioned on page 2 of `Prob
 3. **Kotanjyan, Saharian & Setare (2022)** — [arXiv:2109.01140](https://arxiv.org/abs/2109.01140) (*NPB* 980, 115838): Solves partially compactified Rindler spacetime for **charged scalar vacuum currents** only. Shows currents vanish on the Rindler horizon and maps compactified Rindler directly onto the **near-horizon limit of cylindrical/toroidal black holes**. ([Reading Note 003](/literature/003-kotanjyan-saharian-setare-2022-compactified-rindler-currents))
 4. **Saharian, Grigoryan & Kotanjyan (2025/2026)** — [arXiv:2511.04547](https://arxiv.org/abs/2511.04547) (*PRD* 113, 085014): Solves the **boundary** (accelerating MIT-bag mirror) counterpart for massive Dirac fields in Fulling–Rindler. Boundary-induced energy density is positive in RL, negative in RR, and **subdominant to the uncompactified Rindler term near the horizon**. ([Reading Note 004](/literature/004-saharian-grigoryan-kotanjyan-2025-rindler-mirror-dirac))
 
+### Independent Non-Saharian Cross-Check References
+
+To cross-check across independent formalisms and research communities, we also added three references outside the Saharian lineage:
+
+5. **Ambruș & Winstanley (2017)** — [arXiv:1704.00614](https://arxiv.org/abs/1704.00614) (*CQG* 34, 145010): Position-space covariant bispinor-of-parallel-transport derivation of vacuum and thermal Dirac condensates and $\langle T_{\mu\nu}\rangle$ on AdS without explicit mode summation. ([Reading Note 005](/literature/005-ambrus-winstanley-2017-ads-fermions))
+6. **Prokhorov, Teryaev & Zakharov (2019)** — [arXiv:1903.09697](https://arxiv.org/abs/1903.09697) (*PRD* 99, 071901): Independent quantum-statistical derivation of accelerated Dirac $\langle T_{\mu\nu}\rangle$ via the relativistic Zubarev density operator, proving exact cancellation at $T = T_U = |a|/(2\pi)$. ([Reading Note 006](/literature/006-prokhorov-teryaev-zakharov-2019-zubarev-unruh-fermions))
+7. **Beenakker (2024)** — [arXiv:2402.02477](https://arxiv.org/abs/2402.02477) (*PRR* 6, 023058): Disorder-robust, topologically protected Casimir force for unpaired lattice Dirac cones using Euclidean-action discretization (bridging Track 01 and Track 06). ([Reading Note 007](/literature/007-beenakker-2024-topological-lattice-fermion-casimir))
+
 ### Confirmed Open Gap
 
 None of these papers computes the **complete topological fermionic condensate $\langle\bar\psi\psi\rangle_{\text{top}}$ and energy-momentum tensor $\langle T_{\mu\nu}\rangle_{\text{top}}$ for a massive Dirac field in toroidally compactified Rindler spacetime** with general quasi-periodicity phases $\alpha_i$, comparing Fulling–Rindler vs. Minkowski vacua.
