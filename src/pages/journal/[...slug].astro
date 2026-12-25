@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import Comments from '../../components/Comments.astro';
 import { withBase, formatDate } from '../../utils/url';
 
 export async function getStaticPaths() {
@@ -17,19 +18,22 @@ const { Content } = await render(entry);
 
 <Layout title={entry.data.title} description={entry.data.summary}>
   <article>
-    <div class="article-header">
-      <div class="meta-row">
+    <div class="page-header">
+      <div class="page-meta">
         <a href={withBase('/journal')}>← Journal</a>
         <span>·</span>
         <span>{formatDate(entry.data.date)}</span>
-        <span class="badge badge-accent">{entry.data.track}</span>
+        <span>·</span>
+        <span>{entry.data.track}</span>
       </div>
       <h1>{entry.data.title}</h1>
-      <p class="card-summary">{entry.data.summary}</p>
+      <p class="page-summary">{entry.data.summary}</p>
     </div>
 
     <div class="prose">
       <Content />
     </div>
+
+    <Comments />
   </article>
 </Layout>

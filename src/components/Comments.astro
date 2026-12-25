@@ -1,0 +1,61 @@
+---
+// Giscus comments backed by GitHub Discussions on amartirosyan55-crypto/casimir-research-journal
+---
+
+<section class="comments-section" aria-label="Discussion and comments" data-pagefind-ignore>
+  <div class="comments-header">
+    <h2>Discussion</h2>
+    <p>
+      Sign in with GitHub to leave comments, critiques, or paper pointers.
+      Comments live in{' '}
+      <a
+        href="https://github.com/amartirosyan55-crypto/casimir-research-journal/discussions"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub Discussions
+      </a>{' '}
+      and are reviewed during each daily research run.
+    </p>
+  </div>
+  <div id="giscus-container"></div>
+</section>
+
+<script is:inline>
+  (() => {
+    const container = document.getElementById('giscus-container');
+    if (!container) return;
+
+    const getGiscusTheme = () =>
+      document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark_dimmed' : 'light';
+
+    const script = document.createElement('script');
+    script.src = 'https://giscus.app/client.js';
+    script.setAttribute('data-repo', 'amartirosyan55-crypto/casimir-research-journal');
+    script.setAttribute('data-repo-id', 'R_kgDOWg8u5g');
+    script.setAttribute('data-category', 'General');
+    script.setAttribute('data-category-id', 'DIC_kwDOWg8u5s4DOUVN');
+    script.setAttribute('data-mapping', 'pathname');
+    script.setAttribute('data-strict', '0');
+    script.setAttribute('data-reactions-enabled', '1');
+    script.setAttribute('data-emit-metadata', '0');
+    script.setAttribute('data-input-position', 'top');
+    script.setAttribute('data-theme', getGiscusTheme());
+    script.setAttribute('data-lang', 'en');
+    script.crossOrigin = 'anonymous';
+    script.async = true;
+    container.appendChild(script);
+
+    // Keep Giscus theme synced when the user toggles Light/Dark mode
+    const observer = new MutationObserver(() => {
+      const iframe = document.querySelector('iframe.giscus-frame');
+      if (iframe && iframe.contentWindow) {
+        iframe.contentWindow.postMessage(
+          { giscus: { setConfig: { theme: getGiscusTheme() } } },
+          'https://giscus.app'
+        );
+      }
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  })();
+</script>

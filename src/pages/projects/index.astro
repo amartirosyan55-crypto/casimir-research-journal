@@ -9,30 +9,28 @@ const projects = (await getCollection('projects')).sort((a, b) =>
 ---
 
 <Layout title="Research Tracks" description="Active theoretical and analogue research tracks seeded from ProblemsActual2.pdf.">
-  <div class="article-header">
-    <div class="hero-kicker">Active Tracks</div>
-    <h1>Flagship Projects &amp; Experimental Bridge</h1>
-    <p class="card-summary">
+  <div class="page-header">
+    <h1>Research Tracks</h1>
+    <p class="page-summary">
       Phase 1 surveys all five flagship projects evenly alongside condensed-matter
-      experimental analogues before selecting primary Phase 2 deep-dive targets.
+      experimental analogues before choosing primary deep-dive tracks.
     </p>
   </div>
 
-  <div class="card-grid">
+  <ul class="minimal-list">
     {projects.map((project) => (
-      <article class="card">
-        <div class="meta-row">
-          <span class={`badge badge-${project.data.status}`}>
+      <li class={`minimal-row status-${project.data.status}`}>
+        <div class="row-top">
+          <a class="row-title" href={withBase(`/projects/${project.id}`)}>
+            {project.data.title}
+          </a>
+          <span class="row-meta">
+            <span class="status-dot" aria-hidden="true"></span>
             {statusLabel(project.data.status)}
           </span>
-          <span class="badge">Feasibility: {project.data.feasibility}</span>
-          <span class="badge">Potential: {project.data.potential}</span>
         </div>
-        <a class="card-title" href={withBase(`/projects/${project.id}`)}>
-          {project.data.title}
-        </a>
-        <p class="card-summary">{project.data.summary}</p>
-      </article>
+        <p class="row-summary">{project.data.summary}</p>
+      </li>
     ))}
-  </div>
+  </ul>
 </Layout>

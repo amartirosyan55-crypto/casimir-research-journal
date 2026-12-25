@@ -16,12 +16,9 @@ const {
 const currentPath = Astro.url.pathname;
 const navItems = [
   { label: 'Journal', href: withBase('/journal') },
-  { label: 'Projects', href: withBase('/projects') },
+  { label: 'Tracks', href: withBase('/projects') },
   { label: 'Conjectures', href: withBase('/conjectures') },
-  { label: 'Literature', href: withBase('/literature') },
-  { label: 'Roadmap', href: withBase('/roadmap') },
-  { label: 'Methods', href: withBase('/methods') },
-  { label: 'Status', href: withBase('/status') },
+  { label: 'Library', href: withBase('/literature') },
   { label: 'Search', href: withBase('/search') },
 ];
 ---
@@ -52,10 +49,7 @@ const navItems = [
   <body>
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href={withBase('/')}>
-          <img src={withBase('/favicon.svg')} alt="" width="24" height="24" />
-          <span>Casimir Research Notebook</span>
-        </a>
+        <a class="brand" href={withBase('/')}>Casimir Research Notebook</a>
         <nav class="nav-links" aria-label="Main navigation">
           {navItems.map((item) => (
             <a
@@ -65,9 +59,8 @@ const navItems = [
               {item.label}
             </a>
           ))}
-          <a href={withBase('/rss.xml')} title="RSS Feed">RSS</a>
           <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
-            Theme
+            dark
           </button>
         </nav>
       </div>
@@ -79,11 +72,20 @@ const navItems = [
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <span>Open Daily Physics Research Notebook · Curved Spacetime &amp; Topological Casimir Effect</span>
-        <span>
-          <a href={withBase('/status')}>Live Queue &amp; Status</a> ·
-          <a href={withBase('/rss.xml')}>RSS Feed</a>
-        </span>
+        <span>Open Theoretical Physics Notebook · Updated daily</span>
+        <div class="footer-links">
+          <a href={withBase('/roadmap')}>Roadmap</a>
+          <a href={withBase('/methods')}>Methods</a>
+          <a href={withBase('/status')}>Queue</a>
+          <a href={withBase('/rss.xml')}>RSS</a>
+          <a
+            href="https://github.com/amartirosyan55-crypto/casimir-research-journal/discussions"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Discussions
+          </a>
+        </div>
       </div>
     </footer>
 
@@ -91,7 +93,7 @@ const navItems = [
       const btn = document.getElementById('theme-toggle');
       const syncLabel = () => {
         const current = document.documentElement.getAttribute('data-theme');
-        if (btn) btn.textContent = current === 'dark' ? 'Light' : 'Dark';
+        if (btn) btn.textContent = current === 'dark' ? 'light' : 'dark';
       };
       syncLabel();
       btn?.addEventListener('click', () => {

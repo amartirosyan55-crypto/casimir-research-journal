@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import Comments from '../../components/Comments.astro';
 import { withBase, formatDate, statusLabel } from '../../utils/url';
 
 export async function getStaticPaths() {
@@ -17,21 +18,25 @@ const { Content } = await render(project);
 
 <Layout title={project.data.title} description={project.data.summary}>
   <article>
-    <div class="article-header">
-      <div class="meta-row">
-        <a href={withBase('/projects')}>← Projects</a>
+    <div class="page-header">
+      <div class="page-meta">
+        <a href={withBase('/projects')}>← Tracks</a>
         <span>·</span>
-        <span class={`badge badge-${project.data.status}`}>{statusLabel(project.data.status)}</span>
-        <span class="badge">Feasibility: {project.data.feasibility}</span>
-        <span class="badge">Potential: {project.data.potential}</span>
+        <span class={`status-${project.data.status}`}>
+          <span class="status-dot" aria-hidden="true"></span>
+          {statusLabel(project.data.status)}
+        </span>
+        <span>·</span>
         <span>Updated {formatDate(project.data.updated)}</span>
       </div>
       <h1>{project.data.title}</h1>
-      <p class="card-summary">{project.data.summary}</p>
+      <p class="page-summary">{project.data.summary}</p>
     </div>
 
     <div class="prose">
       <Content />
     </div>
+
+    <Comments />
   </article>
 </Layout>

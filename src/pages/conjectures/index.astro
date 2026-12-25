@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import { withBase, formatDate, statusLabel } from '../../utils/url';
+import { withBase, statusLabel } from '../../utils/url';
 
 const conjectures = (await getCollection('conjectures')).sort((a, b) =>
   a.data.id.localeCompare(b.data.id)
@@ -9,28 +9,27 @@ const conjectures = (await getCollection('conjectures')).sort((a, b) =>
 ---
 
 <Layout title="Conjectures" description="Living registry of working hypotheses, analytical derivations, and falsification tests.">
-  <div class="article-header">
-    <div class="hero-kicker">Hypotheses &amp; Open Conjectures</div>
-    <h1>Conjecture Registry</h1>
-    <p class="card-summary">
-      Lifecycle: <code>idea</code> → <code>formulated</code> → <code>numerically-tested</code> → <code>analytically-derived</code> → <code>literature-checked</code> (or <code>refuted</code>).
+  <div class="page-header">
+    <h1>Conjectures</h1>
+    <p class="page-summary">
+      Working hypotheses tracked from initial idea through numerical checks, analytical derivation, and literature verification.
     </p>
   </div>
 
-  <div class="entry-list">
+  <ul class="minimal-list">
     {conjectures.map((conj) => (
-      <article class="entry-item">
-        <div class="meta-row">
-          <span class="badge badge-accent">{conj.data.id}</span>
-          <span class={`badge badge-${conj.data.status}`}>{statusLabel(conj.data.status)}</span>
-          <span>{conj.data.track}</span>
-          <span>Updated {formatDate(conj.data.updated)}</span>
+      <li class={`minimal-row status-${conj.data.status}`}>
+        <div class="row-top">
+          <a class="row-title" href={withBase(`/conjectures/${conj.id}`)}>
+            {conj.data.id}: {conj.data.title}
+          </a>
+          <span class="row-meta">
+            <span class="status-dot" aria-hidden="true"></span>
+            {statusLabel(conj.data.status)}
+          </span>
         </div>
-        <h3>
-          <a href={withBase(`/conjectures/${conj.id}`)}>{conj.data.title}</a>
-        </h3>
-        <p>{conj.data.summary}</p>
-      </article>
+        <p class="row-summary">{conj.data.summary}</p>
+      </li>
     ))}
-  </div>
+  </ul>
 </Layout>

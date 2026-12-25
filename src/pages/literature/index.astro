@@ -1,38 +1,36 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import { withBase, statusLabel } from '../../utils/url';
+import { withBase } from '../../utils/url';
 
 const papers = (await getCollection('literature')).sort(
   (a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title)
 );
 ---
 
-<Layout title="Literature Notes" description="Structured reading notes on arXiv preprints and papers across curved-spacetime Casimir physics.">
-  <div class="article-header">
-    <div class="hero-kicker">Bibliography &amp; Reading Notes</div>
-    <h1>Literature Notes</h1>
-    <p class="card-summary">
-      Original Markdown syntheses of primary papers with verified arXiv/DOI links.
-      Downloaded PDFs are kept locally in <code>literature/papers/</code> (gitignored).
+<Layout title="Library" description="Structured reading notes on primary papers and arXiv preprints.">
+  <div class="page-header">
+    <h1>Literature Library</h1>
+    <p class="page-summary">
+      Structured Markdown reading notes with verified arXiv and journal links.
     </p>
   </div>
 
-  <div class="entry-list">
+  <ul class="minimal-list">
     {papers.map((paper) => (
-      <article class="entry-item">
-        <div class="meta-row">
-          <span>{paper.data.year}</span>
-          <span>·</span>
-          <span>{paper.data.authors}</span>
-          {paper.data.arxiv && <span class="badge badge-accent">{paper.data.arxiv}</span>}
-          <span class={`badge badge-${paper.data.status}`}>{statusLabel(paper.data.status)}</span>
+      <li class="minimal-row">
+        <div class="row-top">
+          <a class="row-title" href={withBase(`/literature/${paper.id}`)}>
+            {paper.data.title}
+          </a>
+          <span class="row-meta">
+            {paper.data.year}{paper.data.arxiv && paper.data.arxiv !== 'local-source' ? ` · arXiv:${paper.data.arxiv}` : ''}
+          </span>
         </div>
-        <h3>
-          <a href={withBase(`/literature/${paper.id}`)}>{paper.data.title}</a>
-        </h3>
-        <p>{paper.data.summary}</p>
-      </article>
+        <p class="row-summary">
+          <strong>{paper.data.authors}</strong> — {paper.data.summary}
+        </p>
+      </li>
     ))}
-  </div>
+  </ul>
 </Layout>

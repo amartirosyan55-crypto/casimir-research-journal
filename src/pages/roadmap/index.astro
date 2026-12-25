@@ -8,26 +8,25 @@ const docs = (await getCollection('roadmap')).sort((a, b) =>
 );
 ---
 
-<Layout title="Roadmap & Taxonomy" description="Complete problem taxonomy and project prioritization plan from ProblemsActual2.pdf.">
-  <div class="article-header">
-    <div class="hero-kicker">Research Map</div>
-    <h1>Roadmap &amp; Problem Taxonomy</h1>
-    <p class="card-summary">
+<Layout title="Roadmap" description="Complete problem taxonomy and project prioritization plan from ProblemsActual2.pdf.">
+  <div class="page-header">
+    <h1>Roadmap &amp; Taxonomy</h1>
+    <p class="page-summary">
       Structured synthesis of Sections 1.1–1.17 from <code>ProblemsActual2.pdf</code>.
     </p>
   </div>
 
-  <div class="entry-list">
+  <ul class="minimal-list">
     {docs.map((doc) => (
-      <article class="entry-item">
-        <div class="meta-row">
-          <span>Updated {formatDate(doc.data.updated)}</span>
+      <li class="minimal-row">
+        <div class="row-top">
+          <a class="row-title" href={withBase(`/roadmap/${doc.id}`)}>
+            {doc.data.title}
+          </a>
+          <span class="row-date">{formatDate(doc.data.updated)}</span>
         </div>
-        <h3>
-          <a href={withBase(`/roadmap/${doc.id}`)}>{doc.data.title}</a>
-        </h3>
-        <p>{doc.data.summary}</p>
-      </article>
+        <p class="row-summary">{doc.data.summary}</p>
+      </li>
     ))}
-  </div>
+  </ul>
 </Layout>
