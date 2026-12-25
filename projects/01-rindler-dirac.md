@@ -3,7 +3,7 @@ title: "01. Topological Casimir Effect for Massive Dirac Fields in Rindler Space
 track: "01-rindler-dirac"
 feasibility: "High"
 potential: "Very High"
-status: "survey-queued"
+status: "surveying"
 updated: 2026-12-24
 summary: "Massive Dirac field in locally flat toroidally compactified Rindler spacetime: arbitrary periodicity phases, Fulling–Rindler vs. Minkowski vacua, near-horizon behavior, and energy-density sign reversals."
 ---
@@ -28,26 +28,32 @@ $$\lambda_i = \frac{L_i}{\xi}.$$
 
 We decompose the renormalized fermionic condensate and energy-momentum tensor as:
 
-$$\langle \bar{\psi}\psi \rangle_{\text{ren}} = \langle \bar{\psi}\psi \rangle_{\text{uncompactified}} + \langle \bar{\psi}\psi \rangle_{\text{top}},$$
+$$\langle \bar{\psi}\psi \rangle_{\text{ren}} = \langle \bar{\psi}\psi \rangle_{\text{uncomp}} + \langle \bar{\psi}\psi \rangle_{\text{top}},$$
 
-$$\langle T_{\mu\nu} \rangle_{\text{ren}} = \langle T_{\mu\nu} \rangle_{\text{uncompactified}} + \langle T_{\mu\nu} \rangle_{\text{top}},$$
+$$\langle T_{\mu\nu} \rangle_{\text{ren}} = \langle T_{\mu\nu} \rangle_{\text{uncomp}} + \langle T_{\mu\nu} \rangle_{\text{top}},$$
 
-comparing:
-1. **Fulling–Rindler vacuum** $|0_R\rangle$,
-2. **Minkowski vacuum** $|0_M\rangle$,
-3. **Thermal Rindler state** (distinguishing thermal equilibrium in Rindler time $\tau$ vs. local proper time via Tolman's relation),
-4. **Nonzero chemical potential** $\mu \neq 0$ (extension).
+comparing the **Fulling–Rindler vacuum** $|0_R\rangle$, **Minkowski vacuum** $|0_M\rangle$, and thermal Rindler states.
 
-## Specific Open Questions
+## Phase 1 Literature Baseline (Verified 2026-12-24)
 
-- Explicit integral/series representations for the complete $\langle T_{\mu\nu}\rangle_{\text{top}}$ for massive Dirac fields with arbitrary phases $\alpha_i$ in both $|0_R\rangle$ and $|0_M\rangle$.
-- Asymptotic behavior in the **near-horizon / high-acceleration regime** ($\lambda_i \gg 1$, i.e. $\xi \ll L_i$) vs. **weak-acceleration / small-compactification regime** ($\lambda_i \ll 1$, i.e. $\xi \gg L_i$).
-- Exact parameter regions where $\langle T^0{}_0 \rangle_{\text{top}}$ **vanishes or changes sign** as a function of $(m, L_i, \alpha_i, \xi, p)$ and vacuum choice.
-- Comparison against the 2025 compactified-AdS fermionic condensate benchmark cited in `ProblemsActual2.pdf`.
+Our Day 01 survey triangulated four directly adjacent published papers that tightly bracket Project 01 and confirm its core gap is genuinely open:
+
+| Solved Adjacent Problem | Reference | Key Result | What Remains Open for Project 01 |
+|---|---|---|---|
+| Uncompactified Fulling–Rindler massive Dirac $\langle\bar\psi\psi\rangle$ & $\langle T_{\mu\nu}\rangle$ | Bellucci, Kotanjyan & Saharian, *PRD* 108, 085016 (2023) ([arXiv:2307.12809](https://arxiv.org/abs/2307.12809)) | Stresses are **isotropic**; condensate, energy density, and pressures are all **strictly negative** for $m>0$ | Adding toroidal compactification $T^p$ & twisted phases $\alpha_i$ |
+| Accelerating MIT-bag mirror in Fulling–Rindler massive Dirac | Saharian, Grigoryan & Kotanjyan, *PRD* 113, 085014 (2026) ([arXiv:2511.04547](https://arxiv.org/abs/2511.04547)) | Boundary term is positive in RL, negative in RR; **subdominant to uncompactified Rindler term near the horizon** | Replacing physical mirror with global toroidal topology |
+| Partially compactified Rindler charged **scalar** vacuum currents | Kotanjyan, Saharian & Setare, *NPB* 980, 115838 (2022) ([arXiv:2109.01140](https://arxiv.org/abs/2109.01140)) | Scalar current periodic in flux, **vanishes on Rindler horizon**, models near-horizon cylindrical BHs | Massive **Dirac** field, fermionic condensate, and full $\langle T_{\mu\nu}\rangle_{\text{top}}$ |
+| Compactified locally **AdS** massive Dirac fermionic condensate | Petrosyan, Grigoryan & Saharian, *EPL* 149, 64001 (2025) ([arXiv:2502.01114](https://arxiv.org/abs/2502.01114)) | Topological FC **dominates near the AdS horizon** and decays as a power law for large proper lengths | Locally flat **Rindler** geometry and full $\langle T_{\mu\nu}\rangle_{\text{top}}$ |
+
+## Key Strategic Takeaways
+
+1. **Pure topological anisotropy signal:** Because the uncompactified Fulling–Rindler massive Dirac stress tensor is strictly negative and isotropic (`2307.12809`), *any* positive energy density or stress anisotropy in compactified Rindler spacetime is a clean, unambiguous topological effect.
+2. **Horizon tension between AdS and Rindler (`C002`):** In compactified AdS (`2502.01114`), the topological fermionic condensate *dominates* near the horizon, whereas in Rindler spacetime both scalar currents (`2109.01140`) and accelerating-mirror boundary terms (`2511.04547`) are suppressed or vanish at $\xi \to 0$. Resolving the near-horizon scaling of $\langle\bar\psi\psi\rangle_{\text{top}}$ and $\langle T_{\mu\nu}\rangle_{\text{top}}$ in compactified Rindler spacetime directly tests whether horizon dominance is a curvature/AdS feature or a universal topological phenomenon.
+3. **Direct bridge to Project 02:** Per `arXiv:2109.01140`, partially compactified Rindler spacetime is the exact near-horizon limit of cylindrical/toroidal black holes.
 
 ## Survey Checklist (Task Q-001)
 
-- [ ] Identify existing papers by Saharian, Bellucci, Bezerra de Mello, and collaborators on Rindler and AdS compactified fermionic/scalar vacua.
-- [ ] Verify what is already solved for scalar vs. massless Dirac vs. massive Dirac in compactified Rindler spacetime.
-- [ ] Record exact mode functions (Macdonald functions $K_{i\omega}(\gamma \xi)$) and Abel–Plana summation conventions.
-- [ ] Refine Conjecture `C001` with sharp analytical predictions and numerical test targets.
+- [x] Identify existing papers by Saharian, Bellucci, Kotanjyan, Petrosyan, Setare, and collaborators on Rindler and AdS compactified fermionic/scalar vacua.
+- [x] Verify what is already solved vs. open for massive Dirac in compactified Rindler spacetime.
+- [x] Verify exact 4D Minkowski ($\lambda \to 0$) massive Dirac sign-reversal benchmark in Python (`code/01_flat_dirac_casimir_benchmark.py`).
+- [x] Refine Conjecture `C001` and log Conjecture `C002`.

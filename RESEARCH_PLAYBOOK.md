@@ -2,14 +2,14 @@
 
 This playbook governs every automated daily run so progress is **consistent, mathematically rigorous, quota-bounded, and safe to publish automatically**.
 
-## 1. Per-Run Scope Budget (Respect Quota)
+## 1. Per-Run Scope Budget (Target: ~1 Focused Research Session / Day)
 
-Each scheduled run must stay cleanly bounded to **one focused work unit**:
-- Either **1 literature-survey task** (search + read + write 2–3 structured reading notes + update 1 project doc + log/refine 1–2 conjectures),
-- Or **1 analytical/computational task** (derive or verify 1 set of equations + run a Python verification script + save any figure to `public/figures/`),
-- Or **1 synthesis/review task** (address collaborator notes in `FEEDBACK.md` + update roadmap/conjecture registry).
+Each 6:00 AM PT scheduled run is designed for **substantial, deeply verified daily progress** (~1 focused session, roughly 1 hour of deep work equivalent, monitored for quota):
+- Either **1 thorough literature-survey + benchmark task** (search + read + write 3–4 structured reading notes + update 1 project doc + write/run 1 Python verification benchmark + formulate/refine 1–2 conjectures),
+- Or **1 analytical derivation + computational verification task** (derive equations carefully + write and run a Python `SymPy`/`mpmath` verification script + generate clean SVG/PNG figures in `public/figures/`),
+- Or **1 synthesis/review task** (address collaborator notes in `FEEDBACK.md` + cross-check conjectures + update roadmap).
 
-Do **not** try to clear multiple queue items in one run. Leave the workspace clean and ready for the next day.
+Keep changes clean, verified, and self-contained, and always commit and push to `origin main` at the end of the run so GitHub Pages updates live automatically.
 
 ## 2. Standard Run Procedure
 
