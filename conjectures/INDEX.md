@@ -1,6 +1,6 @@
 ---
 title: "Conjecture Registry"
-updated: 2026-12-24
+updated: 2026-12-25
 summary: "Living tracker of theoretical hypotheses, conjectures, analytical derivation status, and numerical or experimental falsification tests."
 ---
 
@@ -18,3 +18,5 @@ Every candidate theoretical result or testable prediction discovered during lite
 |---|---|---|---|---|
 | **C001** | `01-rindler-dirac` | `formulated` | Critical phase-and-acceleration surface $\alpha_c(\lambda, mL)$ separating negative and positive $\langle T^0{}_0\rangle_{\text{top}}$ for massive Dirac fields in compactified Rindler spacetime (flat $\lambda \to 0$ anchor verified in Python) | [C001](/conjectures/c001-rindler-dirac-sign-reversal) |
 | **C002** | `01-rindler-dirac` | `formulated` | Near-horizon suppression vs. far-horizon domination in compactified Rindler (opposite to compactified AdS), implying a finite crossover radius $\xi_*(m, L, \alpha)$ where total $\langle T^0{}_0\rangle_{\text{ren}}$ flips sign | [C002](/conjectures/c002-rindler-vs-ads-near-horizon-dichotomy) |
+| **C003** | `02-topological-ads-bh` | `formulated` | Exact radial ratio $L_i(r)T_{\text{loc}}(r) = T_H L_{\text{bdy},i}/\sqrt{1-r_h^3/r^3}$ implies Kruskal-finite topological stress-energy in Hartle–Hawking vs. $-\xi^{-D}$ uncompactified domination in Boulware on toroidal AdS BHs | [C003](/conjectures/c003-toroidal-ads-bh-horizon-hierarchy) |
+| **C004** | `02-topological-ads-bh` | `formulated` | Spin structures $\alpha_1 \neq \pi$ topologically exclude the Horowitz–Myers AdS soliton; at $(\alpha_\tau, \alpha_1) = (\pi, \pi)$ exact $\mathbb{Z}_2$ Euclidean duality protects $T_c L_1 = 1$ while transverse twists $\alpha_2$ shift the latent heat | [C004](/conjectures/c004-toroidal-ads-bh-spin-structure-duality) |

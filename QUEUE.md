@@ -1,6 +1,6 @@
 ---
 title: Research Queue
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # Prioritized Research Queue
@@ -10,7 +10,7 @@ Organized on a weekly cadence: **Sunday 7:00 AM PT** proposes next week's plan (
 ## Phase 1: Even Survey of All 5 Flagship Projects (+ Experimental Bridge)
 
 - [x] **Q-001 — Project 1 Survey (Rindler Dirac):** Search arXiv for topological Casimir effect / fermionic condensate / $\langle T_{\mu\nu}\rangle_{\text{ren}}$ for massive Dirac fields in locally flat Rindler spacetime with toroidal compactification (including the 2025 compactified AdS fermionic condensate benchmark `arXiv:2502.01114`). Completed 2026-12-24 ([Day 01 Journal](/journal/2026-12-24-day-01-project-01-rindler-dirac-survey)).
-- [ ] **Q-002 — Project 2 Survey (Topological AdS Black Holes):** Survey arXiv literature on vacuum polarization ($\langle\varphi^2\rangle_{\text{ren}}$, $\langle T_{\mu\nu}\rangle_{\text{ren}}$, fermionic condensate) around topological/toroidal AdS black holes and black strings in Boulware, Hartle–Hawking, and Unruh states. Write 3–4 reading notes, update `projects/02-topological-ads-bh.md`, and log 1–2 candidate conjectures.
+- [x] **Q-002 — Project 2 Survey (Topological AdS Black Holes):** Survey arXiv literature on vacuum polarization ($\langle\varphi^2\rangle_{\text{ren}}$, $\langle T_{\mu\nu}\rangle_{\text{ren}}$, fermionic condensate) around topological/toroidal AdS black holes and black strings in Boulware, Hartle–Hawking, and Unruh states. Write 3–4 reading notes, update `projects/02-topological-ads-bh.md`, and log 1–2 candidate conjectures. Completed 2026-12-25 with 7 reading notes (`008`–`014`), Python verification script `code/02_toroidal_ads_bh_analysis.py`, and Conjectures `C003` & `C004` ([Day 02 Journal](/journal/2026-12-25-day-02-project-02-topological-ads-bh-survey)).
 - [ ] **Q-003 — Project 3 Survey (Dynamical Compactification):** Survey literature on quantum Casimir stabilization of extra dimensions (anisotropic $T^p$, $V_{\text{eff}}(b_1,\dots,b_p)$, Hessian stability, radion mass, backreaction, and Casimir wormhole stability). Write 3–4 reading notes, update `projects/03-dynamical-compactification.md`, and log 1–2 candidate conjectures.
 - [ ] **Q-004 — Project 4 Survey (Modified Gravity $f(R)$):** Survey literature on Casimir energy in quadratic gravity $f(R) = R + \alpha R^2$ and extended gravity (parallel plates + curved/compactified extensions, constraints on $\alpha$). Write 3–4 reading notes, update `projects/04-modified-gravity-fR.md`, and log 1–2 candidate conjectures.
 - [ ] **Q-005 — Project 5 Survey (Entanglement Harvesting in Compactified Rindler):** Survey literature on Unruh–DeWitt detector entanglement harvesting in Rindler, AdS, and toroidally compactified spacetimes; map how the topological Wightman contribution alters negativity/concurrence. Write 3–4 reading notes, update `projects/05-rindler-entanglement.md`, and log 1–2 candidate conjectures.
