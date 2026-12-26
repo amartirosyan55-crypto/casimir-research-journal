@@ -267,6 +267,7 @@ a:hover {
 
 .week-link-text {
   display: block;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 860px) {

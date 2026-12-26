@@ -43,7 +43,9 @@ const weeks = Array.from(groupMap.values())
   .sort((a, b) => b.week.localeCompare(a.week))
   .map((g) => ({
     ...g,
-    dailies: g.dailies.sort((a, b) => b.data.date.getTime() - a.data.date.getTime()),
+    dailies: g.dailies.sort(
+      (a, b) => b.data.date.getTime() - a.data.date.getTime() || b.id.localeCompare(a.id)
+    ),
   }));
 
 const normalize = (p: string) => p.replace(/\/+$/, '');
@@ -57,10 +59,7 @@ const weekContainsCurrent = (g: WeekGroup) => {
   return g.dailies.some((d) => isActiveHref(withBase(`/journal/${d.id}`)));
 };
 
-const shortDailyLabel = (title: string) => {
-  const cleaned = title.replace(/^Day\s+\d+:\s*/i, '');
-  return cleaned.length > 34 ? `${cleaned.slice(0, 33)}…` : cleaned;
-};
+const dailyLabel = (title: string) => title.replace(/^Day\s+\d+:\s*/i, '');
 ---
 
 <aside class="weekly-sidebar" aria-label="Weekly research archive" data-pagefind-ignore>
@@ -116,7 +115,7 @@ const shortDailyLabel = (title: string) => {
                     title={entry.data.title}
                   >
                     <span class="week-link-date">{formatShortDate(entry.data.date)}</span>
-                    <span class="week-link-text">{shortDailyLabel(entry.data.title)}</span>
+                    <span class="week-link-text">{dailyLabel(entry.data.title)}</span>
                   </a>
                 </li>
               );

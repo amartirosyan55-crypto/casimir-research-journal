@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import { withBase, formatDate } from '../../utils/url';
 
 const entries = (await getCollection('journal')).sort(
-  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+  (a, b) => b.data.date.getTime() - a.data.date.getTime() || b.id.localeCompare(a.id)
 );
 ---
 
