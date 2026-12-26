@@ -629,3 +629,9 @@ a:hover {
 .footer-links a {
   color: var(--text-muted);
 }
+
+.visit-counter {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}

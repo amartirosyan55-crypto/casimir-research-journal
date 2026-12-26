@@ -77,7 +77,10 @@ const navItems = [
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <span>Open Theoretical Physics Notebook · Weekly cycle</span>
+        <span>
+          Open Theoretical Physics Notebook · Weekly cycle
+          <span id="visit-counter" class="visit-counter" aria-live="polite" hidden></span>
+        </span>
         <div class="footer-links">
           <a href={withBase('/roadmap')}>Roadmap</a>
           <a href={withBase('/methods')}>Methods</a>
@@ -107,6 +110,32 @@ const navItems = [
         localStorage.setItem('theme', next);
         syncLabel();
       });
+
+      (() => {
+        const el = document.getElementById('visit-counter');
+        if (!el) return;
+        const ns = 'amartirosyan55-crypto.casimir-research-journal';
+        const key = 'visits';
+        const sessionFlag = 'crj_visit_counted';
+        const alreadyCounted = sessionStorage.getItem(sessionFlag) === '1';
+        const endpoint = alreadyCounted
+          ? `https://abacus.jasoncameron.dev/get/${ns}/${key}`
+          : `https://abacus.jasoncameron.dev/hit/${ns}/${key}`;
+
+        fetch(endpoint)
+          .then((r) => (r.ok ? r.json() : Promise.reject(new Error('counter unavailable'))))
+          .then((data) => {
+            if (typeof data?.value === 'number') {
+              sessionStorage.setItem(sessionFlag, '1');
+              const count = data.value.toLocaleString();
+              el.textContent = ` · ${count} ${data.value === 1 ? 'visit' : 'visits'}`;
+              el.hidden = false;
+            }
+          })
+          .catch(() => {
+            // Stay silent if blocked or unavailable
+          });
+      })();
     </script>
   </body>
 </html>
