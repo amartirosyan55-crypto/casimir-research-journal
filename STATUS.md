@@ -1,12 +1,12 @@
 ---
 title: Research Status
-updated: 2026-12-26
+updated: 2026-12-27
 phase: Phase 1 — Balanced 5-Project Survey (3 of 6 Complete)
 ---
 
 # Current Research Status
 
-**Last updated:** 2026-12-26  
+**Last updated:** 2026-12-27  
 **Current phase:** **Phase 1 — Balanced Baseline Survey** (`3 / 6` tracks surveyed evenly before selecting 1–2 primary deep-dive tracks).
 
 ## Active Strategy
@@ -29,4 +29,4 @@ Each track in Phase 1 establishes:
 
 ## Next Immediate Action
 
-**Sunday Dec 27 milestones (`weekly/2026-W52-plan.md`):** Publish the **Week `2026-W53` Planning Proposal** (7:00 AM PT, covering `Q-004` through `Q-007` and early Phase 2 launch) and the **Week `2026-W52` Digest** (6:00 PM PT) summarizing Projects `01`–`03`. Next daily research task: **`Q-004`** (Project 04: Modified gravity $f(R) = R + \alpha R^2$).
+**Active plan:** [Week `2026-W53` Plan](/weekly/2026-w53-plan) (`status: active`, Dec 28, 2026 – Jan 3, 2027 — fallback adopted automatically on Dec 27; [Week `2026-W52` Digest](/weekly/2026-w52-digest) published). Next daily research task: **Mon Dec 28 — `Q-004`** (Project 04: Modified gravity $f(R) = R + \alpha R^2$), followed by `Q-005`–`Q-007` (Phase 1 wrap-up) and `Q-008`–`Q-009` (Phase 2 kickoff).
