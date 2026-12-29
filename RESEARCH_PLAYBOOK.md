@@ -2,19 +2,19 @@
 
 This playbook governs our weekly research rhythm so progress is **coherent, mathematically rigorous, steerable by collaborators, and automatically published**.
 
-## 1. Weekly Cadence (`America/Los_Angeles`)
+## 1. Weekly Cadence (`America/New_York`)
 
-1. **Sunday 7:00 AM PT — Weekly Planning Proposal (`casimir-weekly-planning`):**
-   - Review the completed Mon–Sat journal entries, `STATUS.md`, `QUEUE.md`, `FEEDBACK.md`, and live GitHub Discussions comments (`python code/fetch_discussions.py`).
+1. **Sunday 7:00 AM ET — Weekly Planning Proposal (`casimir-weekly-planning`):**
+   - Review the completed Mon–Sat journal entries, `STATUS.md`, `QUEUE.md`, `FEEDBACK.md`, and live GitHub Discussions comments (`gh api graphql`).
    - Draft next week's plan at `weekly/YYYY-Www-plan.md` with `type: "plan"` and `status: "proposed"`, defining:
      - One clear **Weekly Objective**,
      - Concrete **Mon–Sat daily subtasks**,
-     - A self-contained **Fallback Plan** (automatically adopted if no edits/approvals arrive before Sunday 6:00 PM PT).
-   - Open a GitHub Discussion thread via `python code/open_discussion.py --title "Weekly Plan — YYYY-Www [Proposed]" --body-file weekly/YYYY-Www-plan.md`.
+     - A self-contained **Fallback Plan** (automatically adopted if no edits/approvals arrive before Sunday 6:00 PM ET).
+   - Open a GitHub Discussion thread via `gh api graphql` (`createDiscussion`).
    - Commit and push to `origin main` so the proposed plan is also viewable on `/weekly`.
 
-2. **Sunday 6:00 PM PT — Weekly Digest & Plan Lock-In (`casimir-weekly-digest`):**
-   - Read `FEEDBACK.md` and run `python code/fetch_discussions.py` to capture any collaborator approvals, reorderings, or comments posted since Sunday 7:00 AM.
+2. **Sunday 6:00 PM ET — Weekly Digest & Plan Lock-In (`casimir-weekly-digest`):**
+   - Read `FEEDBACK.md` and check live GitHub Discussions comments (`gh api graphql`) to capture any collaborator approvals, reorderings, or comments posted since Sunday 7:00 AM ET.
    - Write the completed week's synthesis digest at `weekly/YYYY-Www-digest.md` (`type: "digest"`, `status: "published"`), covering:
      - Progress against the weekly objective,
      - Verified analytical results & Python checks,
@@ -24,9 +24,9 @@ This playbook governs our weekly research rhythm so progress is **coherent, math
    - Mark the completed week's plan `status: "completed"`.
    - Finalize next week's `weekly/YYYY-Www-plan.md`: incorporate any user/colleague feedback (or automatically promote the fallback plan if none arrived), set `status: "active"`, sync `QUEUE.md` and `STATUS.md`, commit, and push to `origin main`.
 
-3. **Monday–Saturday 6:00 PM PT — Daily Research Run (`casimir-daily-research`):**
+3. **Monday–Saturday 6:00 PM ET — Daily Research Run (`casimir-daily-research`):**
    - Target ~1 focused research session per day (~1 hour equivalent of deep, verified work).
-   - Read the active `weekly/*-plan.md`, `FEEDBACK.md`, `STATUS.md`, `QUEUE.md`, latest `journal/`, and run `python code/fetch_discussions.py`.
+   - Read the active `weekly/*-plan.md`, `FEEDBACK.md`, `STATUS.md`, `QUEUE.md`, latest `journal/`, and check live GitHub Discussions comments via `gh api graphql`.
    - Prioritize unprocessed directives in `FEEDBACK.md` and substantive scientific comments in GitHub Discussions first; otherwise execute today's planned task from the active Weekly Plan / `QUEUE.md`.
    - Publish `journal/YYYY-MM-DD-<short-slug>.md`, update affected `projects/`, `conjectures/`, `literature/`, `STATUS.md`, `QUEUE.md`, commit, and push to `origin main`.
 

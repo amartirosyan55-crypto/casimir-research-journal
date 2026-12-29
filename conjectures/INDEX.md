@@ -1,6 +1,6 @@
 ---
 title: "Conjecture Registry"
-updated: 2026-12-26
+updated: 2026-12-29
 summary: "Living tracker of theoretical hypotheses, conjectures, analytical derivation status, and numerical or experimental falsification tests."
 ---
 
@@ -22,3 +22,5 @@ Every candidate theoretical result or testable prediction discovered during lite
 | **C004** | `02-topological-ads-bh` | `formulated` | Spin structures $\alpha_1 \neq \pi$ topologically exclude the Horowitz–Myers AdS soliton; at $(\alpha_\tau, \alpha_1) = (\pi, \pi)$ exact $\mathbb{Z}_2$ Euclidean duality protects $T_c L_1 = 1$ while transverse twists $\alpha_2$ shift the latent heat | [C004](/conjectures/c004-toroidal-ads-bh-spin-structure-duality) |
 | **C005** | `03-dynamical-compactification` | `formulated` | On flat $M^4 \times T^p$ with massive periodic Dirac + massless scalar + $\Lambda_D > 0$, the untwisted Minkowski minimum is volume- and shape-stable, while an asymmetric twist $\alpha_j$ creates a flux-free anisotropic AdS$_4$ rectangle and triggers pinch collapse above $\alpha_c^{(D)}(r) < \alpha_c^{(D)} < \pi/2$ | [C005](/conjectures/c005-anisotropic-torus-twist-bifurcation) |
 | **C006** | `03-dynamical-compactification` | `formulated` | Unbroken $(t,z)$ boost invariance enforces $T_{kk}^{\parallel} = \rho + p_z = 0$ on any uniform ultrastatic throat regardless of transverse manifold or twist; strict static Casimir wormholes require longitudinal boost breaking (short curved throat, longitudinal BCs, or $\xi \neq \xi_c$) | [C006](/conjectures/c006-casimir-wormhole-boost-obstruction) |
+| **C007** | `04-modified-gravity-fR` | `formulated` | Non-vanishing vacuum scalaron Ricci scalar $R_{f(R)}(r) = -(GM/(3\alpha r))e^{-r/\sqrt{6\alpha}}$ induces a first-order $\mathcal{O}(\xi R L_p^2)$ topological Casimir shift for non-conformal scalars that vanishes at leading order for massless 4D Dirac and EM fields | [C007](/conjectures/c007-fr-spin-selective-scalaron-casimir) |
+| **C008** | `04-modified-gravity-fR` | `formulated` | Under Eöt-Wash bounds ($\lambda_s \le 50\,\mu\text{m}$), Earth-field Yukawa shifts suffer $e^{-R_\oplus/\lambda_s} < 10^{-10^6}$ suppression; nontrivial topology enhances $\alpha$-sensitivity in curved/cosmological $f(R)$ backgrounds rather than terrestrial weak-field cavities | [C008](/conjectures/c008-fr-yukawa-barrier-vs-cosmological-topology) |

@@ -1,6 +1,6 @@
 ---
 title: "Literature Index"
-updated: 2026-12-26
+updated: 2026-12-29
 summary: "Master bibliography of primary papers, preprints, and reading notes organized by flagship project and analytical method."
 ---
 
@@ -35,3 +35,9 @@ Downloaded PDFs are cached locally in `literature/papers/` (gitignored to respec
 | `020` | 1996 | Ford, Roman | *Quantum Field Theory Constrains Traversable Wormhole Geometries* (*PRD* 53, 5496) | [gr-qc/9510071](https://arxiv.org/abs/gr-qc/9510071) | `03` | Read | [Note 020](/literature/020-ford-roman-1996-qi-wormhole-constraints) |
 | `021` | 2014 | Butcher | *Casimir Energy of a Long Wormhole Throat* (*PRD* 90, 024019) | [1405.1283](https://arxiv.org/abs/1405.1283) | `03` | Read | [Note 021](/literature/021-butcher-2014-casimir-long-wormhole-throat) |
 | `022` | 2019 | Garattini | *Casimir Wormholes* (*EPJC* 79, 951) | [1907.03623](https://arxiv.org/abs/1907.03623) | `03` | Read | [Note 022](/literature/022-garattini-2019-casimir-wormholes) |
+| `023` | 2017 | Lambiase, Stabile, Stabile | *Casimir effect in Extended Theories of Gravity* (*PRD* 95, 084019) | [1611.06494](https://arxiv.org/abs/1611.06494) | `04` | Read | [Note 023](/literature/023-lambiase-stabile-stabile-2017-etg-casimir) |
+| `024` | 2019 | Buoninfante, Lambiase, Petruzziello, Stabile | *Casimir effect in quadratic theories of gravity* (*EPJC* 79, 41) | [1811.12261](https://arxiv.org/abs/1811.12261) | `04` | Read | [Note 024](/literature/024-buoninfante-lambiase-petruzziello-stabile-2019-quadratic-gravity-casimir) |
+| `025` | 2019 | Sorge | *Casimir effect in a weak gravitational field: Schwinger's approach & vacuum buoyancy* (*CQG* 36, 235006; *CQG* 38, 025003) | [1903.00512](https://arxiv.org/abs/1903.00512) | `04` | Read | [Note 025](/literature/025-sorge-2019-2021-weak-gravity-schwinger-buoyancy) |
+| `026` | 2020 | Lima, Alencar, Landim | *Comment on 'Casimir effect in a weak gravitational field: Schwinger's approach'* | [2007.05512](https://arxiv.org/abs/2007.05512) | `04` | Read | [Note 026](/literature/026-lima-alencar-landim-2020-comment-weak-gravity-casimir) |
+| `027` | 2006 | Bimonte, Calloni, Esposito, Rosa et al. | *Push on a Casimir apparatus in a weak gravitational field & the Archimedes project* (*PRD* 74, 085011; *PRD* 90, 022002) | [hep-th/0610226](https://arxiv.org/abs/hep-th/0610226) | `04`, `06` | Read | [Note 027](/literature/027-bimonte-calloni-esposito-rosa-archimedes-weak-gravity) |
+| `028` | 2005 | Cognola, Elizalde, Nojiri, Odintsov, Zerbini | *One-loop f(R) gravity in de Sitter universe* (*JCAP* 02, 010) | [hep-th/0501096](https://arxiv.org/abs/hep-th/0501096) | `04`, `03` | Read | [Note 028](/literature/028-cognola-elizalde-nojiri-odintsov-zerbini-2005-one-loop-fR) |
