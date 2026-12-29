@@ -4,31 +4,30 @@ This playbook governs our weekly research rhythm so progress is **coherent, math
 
 ## 1. Weekly Cadence (`America/New_York`)
 
-1. **Sunday 7:00 AM ET — Weekly Planning Proposal (`casimir-weekly-planning`):**
-   - Review the completed Mon–Sat journal entries, `STATUS.md`, `QUEUE.md`, `FEEDBACK.md`, and live GitHub Discussions comments (`gh api graphql`).
-   - Draft next week's plan at `weekly/YYYY-Www-plan.md` with `type: "plan"` and `status: "proposed"`, defining:
-     - One clear **Weekly Objective**,
-     - Concrete **Mon–Sat daily subtasks**,
-     - A self-contained **Fallback Plan** (automatically adopted if no edits/approvals arrive before Sunday 6:00 PM ET).
-   - Open a GitHub Discussion thread via `gh api graphql` (`createDiscussion`).
-   - Commit and push to `origin main` so the proposed plan is also viewable on `/weekly`.
+1. **Monday–Thursday 9:00 PM ET — Daily Research Run (`casimir-daily-research`, 4×/week):**
+   - Target ~1 focused research session per run (~1 hour equivalent of deep, verified work).
+   - Read the active or `proposed` `weekly/*-plan.md`, `FEEDBACK.md`, `STATUS.md`, `QUEUE.md`, latest `journal/`, and check live GitHub Discussions comments via `gh api graphql`.
+   - On Monday (or the first run of the week), if the upcoming `weekly/*-plan.md` is still `status: "proposed"`, apply any collaborator feedback from GitHub Discussions or `FEEDBACK.md` (or adopt the fallback plan automatically), promote it to `status: "active"`, and sync `QUEUE.md`.
+   - Prioritize unprocessed directives in `FEEDBACK.md` and substantive scientific comments in GitHub Discussions first; otherwise execute today's planned task from the active Weekly Plan / `QUEUE.md`.
+   - Publish `journal/YYYY-MM-DD-<short-slug>.md`, update affected `projects/`, `conjectures/`, `literature/`, `STATUS.md`, `QUEUE.md`, commit, and push to `origin main`.
 
-2. **Sunday 6:00 PM ET — Weekly Digest & Plan Lock-In (`casimir-weekly-digest`):**
-   - Read `FEEDBACK.md` and check live GitHub Discussions comments (`gh api graphql`) to capture any collaborator approvals, reorderings, or comments posted since Sunday 7:00 AM ET.
+2. **Saturday 9:00 PM ET — Weekly Digest (`casimir-weekly-digest`):**
+   - Read all Mon–Thu journal entries from the completed week, `FEEDBACK.md`, and live GitHub Discussions comments (`gh api graphql`).
    - Write the completed week's synthesis digest at `weekly/YYYY-Www-digest.md` (`type: "digest"`, `status: "published"`), covering:
      - Progress against the weekly objective,
      - Verified analytical results & Python checks,
      - Conjecture status changes,
      - Literature synthesized across diverse formalisms,
      - Focused open questions for collaborator evaluation.
-   - Mark the completed week's plan `status: "completed"`.
-   - Finalize next week's `weekly/YYYY-Www-plan.md`: incorporate any user/colleague feedback (or automatically promote the fallback plan if none arrived), set `status: "active"`, sync `QUEUE.md` and `STATUS.md`, commit, and push to `origin main`.
+   - Mark the completed week's plan `status: "completed"`, sync `STATUS.md` and `QUEUE.md`, commit, and push to `origin main`.
 
-3. **Monday–Saturday 6:00 PM ET — Daily Research Run (`casimir-daily-research`):**
-   - Target ~1 focused research session per day (~1 hour equivalent of deep, verified work).
-   - Read the active `weekly/*-plan.md`, `FEEDBACK.md`, `STATUS.md`, `QUEUE.md`, latest `journal/`, and check live GitHub Discussions comments via `gh api graphql`.
-   - Prioritize unprocessed directives in `FEEDBACK.md` and substantive scientific comments in GitHub Discussions first; otherwise execute today's planned task from the active Weekly Plan / `QUEUE.md`.
-   - Publish `journal/YYYY-MM-DD-<short-slug>.md`, update affected `projects/`, `conjectures/`, `literature/`, `STATUS.md`, `QUEUE.md`, commit, and push to `origin main`.
+3. **Sunday 7:00 AM ET — Weekly Planning Proposal (`casimir-weekly-planning`):**
+   - Review Saturday night's `weekly/*-digest.md`, `STATUS.md`, `QUEUE.md`, `FEEDBACK.md`, and live GitHub Discussions comments (`gh api graphql`).
+   - Draft next week's Mon–Thu plan at `weekly/YYYY-Www-plan.md` with `type: "plan"` and `status: "proposed"`, defining:
+     - One clear **Weekly Objective**,
+     - Concrete **Monday–Thursday (4 daily)** subtasks,
+     - A self-contained **Fallback Plan** (automatically activated at Monday 9:00 PM ET if no edits/approvals arrive).
+   - Open a GitHub Discussion thread via `gh api graphql` (`createDiscussion`), commit, and push to `origin main` so the proposed plan is viewable on `/weekly`.
 
 ## 2. Rigor, Diversity & Safety Standards
 

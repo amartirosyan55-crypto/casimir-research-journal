@@ -5,7 +5,7 @@ updated: 2026-12-29
 
 # Prioritized Research Queue
 
-Organized on a weekly cadence (`America/New_York`): **Sunday 7:00 AM ET** proposes next week's plan (with fallback), **Mon–Sat 6:00 PM ET** executes focused daily research updates (~1 hour equivalent), and **Sunday 6:00 PM ET** publishes the Weekly Digest and locks in the upcoming week's active plan. Active plan: [Week `2026-W53` Plan](/weekly/2026-w53-plan) (Dec 28 – Jan 3: `Q-004` through `Q-009`). Previous digest: [Week `2026-W52` Digest](/weekly/2026-w52-digest).
+Organized on a weekly cadence (`America/New_York`): **Monday–Thursday 9:00 PM ET** executes focused daily research updates (4×/week), **Saturday 9:00 PM ET** publishes the Weekly Digest, and **Sunday 7:00 AM ET** proposes next week's plan (with fallback auto-activating Monday 9:00 PM ET). Active plan: [Week `2026-W53` Plan](/weekly/2026-w53-plan) (Dec 28 – Jan 3). Previous digest: [Week `2026-W52` Digest](/weekly/2026-w52-digest).
 
 ## Phase 1: Even Survey of All 5 Flagship Projects (+ Experimental Bridge)
 
