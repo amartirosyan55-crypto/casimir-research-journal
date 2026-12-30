@@ -14,9 +14,9 @@
   --font-serif: "Newsreader", "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --shell-w: 1060px;
-  --sidebar-w: 245px;
-  --prose-w: 720px;
+  --shell-w: 1260px;
+  --sidebar-w: 295px;
+  --prose-w: 860px;
 }
 
 [data-theme="dark"] {
